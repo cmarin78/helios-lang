@@ -5,7 +5,7 @@
 <h1 align="center">Helios Lang</h1>
 
 <p align="center">
-  <strong>A lightweight, deterministic, safe, compiled Swiss Army knife — with zero-cost SI units and kernel-enforced effects.</strong>
+  <strong>Deterministic, statically typed systems &amp; simulation language with zero-cost SI units and kernel-enforced effects.</strong>
 </p>
 
 <p align="center">
@@ -18,42 +18,65 @@
 
 <p align="center">
   <a href="docs/getting-started.md">Getting Started</a> ·
+  <a href="ARCHITECTURE.md">Architecture</a> ·
   <a href="docs/benchmarks.md">Benchmarks</a> ·
   <a href="docs/honest-limits.md">Honest Limits</a> ·
   <a href="examples/">Examples</a> ·
-  <a href="CHANGELOG.md">Changelog</a> ·
   <a href="https://github.com/cmarin78/helios-lang/releases/tag/v4.13.1">Download v4.13.1</a>
 </p>
 
 ---
 
-## Why Helios Lang?
+## The "Aha!" Moment in 10 Lines
 
-In the era of AI agents and automated workflows, **permissions should not live in a prompt or a YAML file — they belong in the compiler and the kernel.**
+Permissions don't live in a prompt or a YAML file — **they live in the compiler and the kernel**, right alongside compile-time SI physics:
 
-- **7-effect law (`Cloud, Fs, Net, Time, Sys, Io, Rand`) compiled to Linux `seccomp-BPF`** — `TSYNC`, `x32` ABI blocked, `fchmodat2` gated by `fs`, `io_uring` gated by `sys && fs && net`. Undeclared syscalls fail with real **`EPERM`** from the kernel.
-- **Zero-cost dimensional physics (SI units)** — `5.0kilowatt / 500.0watt == 10`, `120.0meter / 4.0second == 30 meter/second`, and unit mismatches fail at compile time (`DIM001`).
-- **Byte-identical determinism** — interpreter, JIT, and native Cranelift binaries produce the exact same bytes across **`652` parity cases (`17/17`)**.
-- **Hardened stdlib primitives** — exclusive `0600 O_NOFOLLOW | O_CLOEXEC` files with same-fd `fstat`, key zeroization, native TLS 1.3 / mTLS, and constant-time fast `blake3`.
-- **Pure-Rust multi-GPU Vulkan compute** — dynamic `dlopen("libvulkan.so.1")` with `0` C build deps, including weighted `std::gpu::matmul_multi_device` verified on **NVIDIA RTX 4060 Ti + AMD Radeon RX 6700 XT**.
-- **Offline agent contract & property testing** — `helios --agent` / `helios learn --summary` work completely offline; `helios test` runs deterministic `prop_*` shrinking with `--replay <seed>`.
+```helios
+// Zero-cost SI units: mismatches fail at compile time (DIM001).
+let power_ratio = 5.0kilowatt / 500.0watt;   // -> 10
+let speed = 120.0meter / 4.0second;          // -> 30 meter/second
+
+// Declaring `sys` without `fs` compiles to Linux seccomp-BPF:
+// the kernel denies newfstatat/statx with real EPERM.
+fn main() with sys {
+    match std::process::run_input("cat", "hello\n") {
+        case Ok(out): print(out);
+        case Error(reason): print(reason);
+    }
+}
+```
 
 ---
 
-## Snapshot — `v4.13.1`
+## Why Helios Lang?
 
-| Metric | Value |
-|---|---|
-| Production tests | `9,195` (`140` experimental) |
-| Stdlib modules / rules | `158` modules · `2,015` rules |
-| Byte-identical parity cases | `652` (`17/17` suites) |
-| External C dependencies | `0` (pure Rust + `regex`, `fast-float`, `libc`) |
+| Feature | Python + NumPy | Julia | Rust | **Helios Lang (`v4.13.1`)** |
+|---|---|---|---|---|
+| **Units of measure** | Libraries (runtime) | Libraries | Libraries (complex) | **Native, zero-cost at compile time** |
+| **Effect / syscall sandbox** | External container | External container | External crates | **7-effect law → Linux `seccomp-BPF`** |
+| **Determinism** | Partial | Hard to guarantee | High | **Core invariant (canonical MIR, 652/652)** |
+| **Execution model** | Interpreted | JIT (warmup) | Native AOT | **Dual: Cranelift JIT + Native AOT** |
+| **Memory management** | GC | GC | Borrow checker | **Region-based arena allocation** |
+| **External C dependencies** | Heavy | Heavy | Ecosystem-dependent | **`0` (pure Rust + `regex`/`fast-float`/`libc`)** |
+
+---
+
+## Try It in 3 Commands (`v4.13.1`, Linux `x86_64`)
+
+```bash
+curl -fsSLO https://github.com/cmarin78/helios-lang/releases/download/v4.13.1/helios-v4.13.1-linux-x86_64.tar.gz \
+  && mkdir -p "$HOME/.helios" && tar -xzf helios-v4.13.1-linux-x86_64.tar.gz -C "$HOME/.helios"
+export PATH="$HOME/.helios/bin:$PATH"
+helios --agent && helios run examples/01_hello.hl
+```
+
+Verify checksum with `SHA256SUMS.txt` from the [v4.13.1 Release](https://github.com/cmarin78/helios-lang/releases/tag/v4.13.1). Full guide in [`docs/getting-started.md`](docs/getting-started.md).
 
 ---
 
 ## Benchmarks — Wins, Ties & Honest Losses
 
-Reference polyglot runs: **Rust `1.98.0`**, **Go `1.27.0`**, **C/GCC `16.2.0`**, **Python `3.15.3`**. Full methodology and optimization trajectory in [`docs/benchmarks.md`](docs/benchmarks.md).
+Reference runs: **Rust `1.98.0`**, **Go `1.27.0`**, **C/GCC `16.2.0`**, **Python `3.15.3`**. Full tables & methodology in [`docs/benchmarks.md`](docs/benchmarks.md).
 
 | Workload | Helios Lang (`v4.13.1`) | Rust `1.98.0` | Go `1.27.0` | C/GCC `16.2.0` | Python `3.15.3` | Honest Outcome |
 |---|---:|---:|---:|---:|---:|---|
@@ -61,9 +84,7 @@ Reference polyglot runs: **Rust `1.98.0`**, **Go `1.27.0`**, **C/GCC `16.2.0`**,
 | **`gateway_policy_100k`** | `43.46 ms` (**`3.29×`** vs `v4.10.0`) | **`~38.16 ms`** | `~45.25 ms` | — | — | **Loss vs Rust** (`~13.9%`); ahead of Go |
 | **`pi_integration_50m`** | `38.05 ms` | parity | parity | **`37.77 ms`** | `~148×` slower | Parity with Rust/Go; `~0.7%` behind C |
 
-### Streaming Data & Crypto Highlights
-
-| Workload | Before | **`v4.13.1`** | Delta |
+| Streaming Data & Crypto | Before | **`v4.13.1`** | Delta |
 |---|---:|---:|---:|
 | **Parquet 5M Text E2E** | `0.58 s` / `309 MB` RSS | **`0.26–0.27 s`** (`18.5–19.2M rows/s`) / **`4.36–4.58 MB` RSS** | **`2.2×` faster, `−98.5%` RAM** |
 | **Parquet 5M Handle E2E** | `0.43–0.44 s` / `300 MB` RSS | **`0.20–0.21 s`** (`23.8–25.0M rows/s`) / `242.8 MB` RSS | **`2.12×` faster, `−18.8%` RAM** |
@@ -75,33 +96,11 @@ Reference polyglot runs: **Rust `1.98.0`**, **Go `1.27.0`**, **C/GCC `16.2.0`**,
 
 ## Native Accessible SVG Chart Output
 
-Generated directly by Helios Lang (`examples/05_native_svg_chart.hl`) with zero external libraries — decimated, accessible (`role="img"`, `<title>`, `aria-label`), `19.9 KB`:
+Generated directly by Helios Lang (`examples/05_native_svg_chart.hl`) with zero external libraries (`19.9 KB`, `role="img"`, `<title>`, `aria-label`):
 
 <p align="center">
   <img src="assets/wave.svg" alt="Helios Lang Native SVG — Damped Wave" width="80%">
 </p>
-
----
-
-## Install Sealed Release (`v4.13.1`, Linux `x86_64`)
-
-```bash
-curl -fsSLO https://github.com/cmarin78/helios-lang/releases/download/v4.13.1/helios-v4.13.1-linux-x86_64.tar.gz
-curl -fsSLO https://github.com/cmarin78/helios-lang/releases/download/v4.13.1/SHA256SUMS.txt
-sha256sum -c --ignore-missing SHA256SUMS.txt
-
-mkdir -p "$HOME/.helios"
-tar -xzf helios-v4.13.1-linux-x86_64.tar.gz -C "$HOME/.helios"
-export PATH="$HOME/.helios/bin:$PATH"
-helios --version
-```
-
-### Point Any AI Agent at Helios Offline
-
-```bash
-helios --agent          # 10-line machine contract (no network)
-helios learn --summary  # the whole language in one page
-```
 
 ---
 
@@ -120,15 +119,20 @@ Every example below was executed against **`helios v4.13.1`**:
 
 ---
 
-## Honest Limits
+## Roadmap (Short & Honest)
 
-Helios Lang is **pre-1.0 public preview**. It is not a universal replacement for C, Rust, Go, Python, or PyTorch/CUDA:
+- [x] Canonical MIR + byte-identical parity (`652/652`, `17/17`)
+- [x] 7-effect law compiled to Linux `seccomp-BPF` (`TSYNC`, `x32` blocked, `io_uring` gated)
+- [x] Zero-cost SI units checked at compile time (`DIM001`)
+- [x] Pure-Rust Vulkan compute + multi-GPU `matmul_multi_device` (RTX 4060 Ti + RX 6700 XT)
+- [x] `helios test` property-based shrinking (`prop_*`) & offline `helios --agent`
+- [x] Parquet 5M Text E2E at `4.5 MB` RSS (`loop_arena` + single-pass `HLDF1`)
+- [ ] Close remaining `~5.5 ms` gap vs Rust on `gateway_policy_100k`
+- [ ] Public Getting Started → Advanced PDF guide
+- [ ] Signed release manifests & public package registry
+- [ ] `v5.0`: `Result` unification across remaining `-1` sentinel APIs & general TCO
 
-- **CUDA is discovery-only** (`libcuda.so.1` probe). Real GPU execution runs on pure-Rust **Vulkan** (`elementwise` `add`/`mul` `f32`, tiled `matmul` `f32`, weighted multi-GPU `matmul_multi_device`). Other ops run on CPU `wgsl_simd`.
-- **Rust and C still lead** on several workloads (e.g., `gateway_policy_100k`: `43.46` vs `~38.16 ms`).
-- **No public package registry yet.**
-
-Full breakdown in [`docs/honest-limits.md`](docs/honest-limits.md).
+Read [`docs/honest-limits.md`](docs/honest-limits.md) for what Helios Lang is **not** yet (CUDA discovery-only, Rust/C leads, pre-1.0 preview).
 
 ---
 
