@@ -1,0 +1,17 @@
+fn main() with fs {
+    // Generates an accessible, decimated SVG chart natively with zero external libs.
+    let series: List<Real> = [];
+    let i = 0.0;
+    while i < 200.0 {
+        let x = i * 0.1;
+        std::list::push(series, std::math::sin(x) * 10.0 + std::math::cos(x * 0.3) * 4.0);
+        i = i + 1.0;
+    }
+    let svg = std::chart::to_svg_line_decimated(series, 80, "Helios Lang Native SVG — Damped Wave");
+    match std::filesystem::write_text("wave.svg", svg) {
+        case Ok(bytes):
+            print(bytes);
+        case Error(err):
+            print(err);
+    }
+}

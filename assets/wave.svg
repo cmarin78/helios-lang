@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" data-helios-kind="line" data-helios-title="Helios Lang Native SVG — Damped Wave" data-helios-max-points="80" data-helios-sampled="80" role="img" aria-label="Helios Lang Native SVG — Damped Wave">
+<style>
+:root, svg {
+  --bg: #ffffff;
+  --text: #1f2937;
+  --text-muted: #6b7280;
+  --grid: #e5e7eb;
+  --border: #cbd5e1;
+}
+@media (prefers-color-scheme: dark) {
+  :root, svg {
+    --bg: #1e1e2e;
+    --text: #cdd6f4;
+    --text-muted: #a6adc8;
+    --grid: #313244;
+    --border: #45475a;
+  }
+}
+.helios-bg { fill: #ffffff; fill: var(--bg); }
+.helios-text { fill: #1f2937; fill: var(--text); }
+.helios-text-muted { fill: #6b7280; fill: var(--text-muted); }
+.helios-axis { stroke: #1f2937; stroke: var(--text); }
+.helios-grid { stroke: #e5e7eb; stroke: var(--grid); }
+.helios-border { stroke: #cbd5e1; stroke: var(--border); }
+.helios-surface { fill: #ffffff; fill: var(--bg); stroke: #cbd5e1; stroke: var(--border); }
+.helios-separator { stroke: #ffffff; stroke: var(--bg); }
+</style>
+<title>Helios Lang Native SVG — Damped Wave</title>
+<desc>Line chart: n = 200, min = -13.95, max = 13.58</desc>
+<rect width="100%" height="100%" fill="#ffffff" class="helios-bg" />
+<line x1="64.00" y1="275.27" x2="616.00" y2="275.27" stroke="#e5e7eb" class="helios-grid" stroke-width="1" />
+<line x1="60.00" y1="275.27" x2="64.00" y2="275.27" stroke="#cbd5e1" class="helios-border" stroke-width="1" />
+<text x="56.00" y="279.27" text-anchor="end" font-size="11" font-family="sans-serif" fill="#6b7280" class="helios-text-muted">-10</text>
+<line x1="64.00" y1="228.77" x2="616.00" y2="228.77" stroke="#e5e7eb" class="helios-grid" stroke-width="1" />
+<line x1="60.00" y1="228.77" x2="64.00" y2="228.77" stroke="#cbd5e1" class="helios-border" stroke-width="1" />
+<text x="56.00" y="232.77" text-anchor="end" font-size="11" font-family="sans-serif" fill="#6b7280" class="helios-text-muted">-5</text>
+<line x1="64.00" y1="182.27" x2="616.00" y2="182.27" stroke="#e5e7eb" class="helios-grid" stroke-width="1" />
+<line x1="60.00" y1="182.27" x2="64.00" y2="182.27" stroke="#cbd5e1" class="helios-border" stroke-width="1" />
+<text x="56.00" y="186.27" text-anchor="end" font-size="11" font-family="sans-serif" fill="#6b7280" class="helios-text-muted">0</text>
+<line x1="64.00" y1="135.76" x2="616.00" y2="135.76" stroke="#e5e7eb" class="helios-grid" stroke-width="1" />
+<line x1="60.00" y1="135.76" x2="64.00" y2="135.76" stroke="#cbd5e1" class="helios-border" stroke-width="1" />
+<text x="56.00" y="139.76" text-anchor="end" font-size="11" font-family="sans-serif" fill="#6b7280" class="helios-text-muted">5</text>
+<line x1="64.00" y1="89.26" x2="616.00" y2="89.26" stroke="#e5e7eb" class="helios-grid" stroke-width="1" />
+<line x1="60.00" y1="89.26" x2="64.00" y2="89.26" stroke="#cbd5e1" class="helios-border" stroke-width="1" />
+<text x="56.00" y="93.26" text-anchor="end" font-size="11" font-family="sans-serif" fill="#6b7280" class="helios-text-muted">10</text>
+<polyline points="64.00,145.06 66.77,135.80 77.87,100.90 80.64,93.15 91.74,68.47 94.51,64.19 105.61,56.00 108.38,56.31 119.48,67.00 122.25,71.93 133.35,99.39 136.12,107.88 147.22,146.02 149.99,156.16 161.09,196.38 163.86,205.89 174.95,239.17 177.73,245.93 188.82,265.03 191.60,267.62 197.15,270.06 205.47,266.85 216.56,250.82 219.34,245.03 230.43,216.70 233.21,208.74 247.08,168.09 249.85,160.43 260.94,134.21 263.72,129.13 274.81,116.47 280.36,115.27 288.68,120.24 291.46,123.66 302.55,145.45 305.33,152.68 316.42,186.68 319.20,196.06 330.29,234.41 333.07,243.75 344.16,277.37 346.93,284.43 358.03,305.26 360.80,308.35 369.13,312.00 374.67,309.65 385.77,293.88 388.54,287.83 399.64,256.93 402.41,247.89 413.51,209.01 416.28,199.07 430.15,152.62 432.92,144.59 444.02,119.09 446.79,114.65 457.89,105.71 460.66,105.74 471.76,114.69 474.53,118.96 485.63,142.68 488.40,149.91 499.50,181.61 502.27,189.79 513.37,220.73 516.14,227.59 527.24,249.21 530.01,252.84 541.11,258.88 543.88,258.15 554.97,246.20 557.75,241.07 568.84,213.22 571.62,204.74 582.71,167.04 585.49,157.10 596.58,118.11 599.36,109.01 613.23,71.56 616.00,66.18" fill="none" stroke="#e45756" stroke-width="2" />
+<circle cx="64.00" cy="145.06" r="3" fill="#e45756" data-helios-index="0" data-helios-value="4" data-helios-label="1">
+<title>x: 1, y: 4</title></circle>
+<circle cx="66.77" cy="135.80" r="3" fill="#e45756" data-helios-index="1" data-helios-value="4.996534301464232" data-helios-label="2">
+<title>x: 2, y: 4.996534301464232</title></circle>
+<circle cx="77.87" cy="100.90" r="3" fill="#e45756" data-helios-index="5" data-helios-value="8.7493396977862" data-helios-label="6">
+<title>x: 6, y: 8.7493396977862</title></circle>
+<circle cx="80.64" cy="93.15" r="3" fill="#e45756" data-helios-index="6" data-helios-value="9.58179950510284" data-helios-label="7">
+<title>x: 7, y: 9.58179950510284</title></circle>
+<circle cx="91.74" cy="68.47" r="3" fill="#e45756" data-helios-index="10" data-helios-value="12.23605580458139" data-helios-label="11">
+<title>x: 11, y: 12.23605580458139</title></circle>
+<circle cx="94.51" cy="64.19" r="3" fill="#e45756" data-helios-index="11" data-helios-value="12.696242974727902" data-helios-label="12">
+<title>x: 12, y: 12.696242974727902</title></circle>
+<circle cx="105.61" cy="56.00" r="3" fill="#e45756" data-helios-index="15" data-helios-value="13.576738275451252" data-helios-label="16">
+<title>x: 16, y: 13.576738275451252</title></circle>
+<circle cx="108.38" cy="56.31" r="3" fill="#e45756" data-helios-index="16" data-helios-value="13.543715721532188" data-helios-label="17">
+<title>x: 17, y: 13.543715721532188</title></circle>
+<circle cx="119.48" cy="67.00" r="3" fill="#e45756" data-helios-index="20" data-helios-value="12.39431672789553" data-helios-label="21">
+<title>x: 21, y: 12.39431672789553</title></circle>
+<circle cx="122.25" cy="71.93" r="3" fill="#e45756" data-helios-index="21" data-helios-value="11.864203699737345" data-helios-label="22">
+<title>x: 22, y: 11.864203699737345</title></circle>
+<circle cx="133.35" cy="99.39" r="3" fill="#e45756" data-helios-index="25" data-helios-value="8.911476916534848" data-helios-label="26">
+<title>x: 26, y: 8.911476916534848</title></circle>
+<circle cx="136.12" cy="107.88" r="3" fill="#e45756" data-helios-index="26" data-helios-value="7.998667870263751" data-helios-label="27">
+<title>x: 27, y: 7.998667870263751</title></circle>
+<circle cx="147.22" cy="146.02" r="3" fill="#e45756" data-helios-index="30" data-helios-value="3.89763995368133" data-helios-label="31">
+<title>x: 31, y: 3.89763995368133</title></circle>
+<circle cx="149.99" cy="156.16" r="3" fill="#e45756" data-helios-index="31" data-helios-value="2.807142553482098" data-helios-label="32">
+<title>x: 32, y: 2.807142553482098</title></circle>
+<circle cx="161.09" cy="196.38" r="3" fill="#e45756" data-helios-index="35" data-helios-value="-1.5175480853292906" data-helios-label="36">
+<title>x: 36, y: -1.5175480853292906</title></circle>
+<circle cx="163.86" cy="205.89" r="3" fill="#e45756" data-helios-index="36" data-helios-value="-2.539890976253565" data-helios-label="37">
+<title>x: 37, y: -2.539890976253565</title></circle>
+<circle cx="174.95" cy="239.17" r="3" fill="#e45756" data-helios-index="40" data-helios-value="-6.118593935172588" data-helios-label="41">
+<title>x: 41, y: -6.118593935172588</title></circle>
+<circle cx="177.73" cy="245.93" r="3" fill="#e45756" data-helios-index="41" data-helios-value="-6.845820202146099" data-helios-label="42">
+<title>x: 42, y: -6.845820202146099</title></circle>
+<circle cx="188.82" cy="265.03" r="3" fill="#e45756" data-helios-index="45" data-helios-value="-8.899274428278803" data-helios-label="46">
+<title>x: 46, y: -8.899274428278803</title></circle>
+<circle cx="191.60" cy="267.62" r="3" fill="#e45756" data-helios-index="46" data-helios-value="-9.178346711143307" data-helios-label="47">
+<title>x: 47, y: -9.178346711143307</title></circle>
+<circle cx="197.15" cy="270.06" r="3" fill="#e45756" data-helios-index="48" data-helios-value="-9.439951253405823" data-helios-label="49">
+<title>x: 49, y: -9.439951253405823</title></circle>
+<circle cx="205.47" cy="266.85" r="3" fill="#e45756" data-helios-index="51" data-helios-value="-9.095006778310958" data-helios-label="52">
+<title>x: 52, y: -9.095006778310958</title></circle>
+<circle cx="216.56" cy="250.82" r="3" fill="#e45756" data-helios-index="55" data-helios-value="-7.371886810930855" data-helios-label="56">
+<title>x: 56, y: -7.371886810930855</title></circle>
+<circle cx="219.34" cy="245.03" r="3" fill="#e45756" data-helios-index="56" data-helios-value="-6.748613387682694" data-helios-label="57">
+<title>x: 57, y: -6.748613387682694</title></circle>
+<circle cx="230.43" cy="216.70" r="3" fill="#e45756" data-helios-index="60" data-helios-value="-3.702963360761606" data-helios-label="61">
+<title>x: 61, y: -3.702963360761606</title></circle>
+<circle cx="233.21" cy="208.74" r="3" fill="#e45756" data-helios-index="61" data-helios-value="-2.846868675631041" data-helios-label="62">
+<title>x: 62, y: -2.846868675631041</title></circle>
+<circle cx="247.08" cy="168.09" r="3" fill="#e45756" data-helios-index="66" data-helios-value="1.5238981399741227" data-helios-label="67">
+<title>x: 67, y: 1.5238981399741227</title></circle>
+<circle cx="249.85" cy="160.43" r="3" fill="#e45756" data-helios-index="67" data-helios-value="2.347623797773375" data-helios-label="68">
+<title>x: 68, y: 2.347623797773375</title></circle>
+<circle cx="260.94" cy="134.21" r="3" fill="#e45756" data-helios-index="71" data-helios-value="5.1676450507669855" data-helios-label="72">
+<title>x: 72, y: 5.1676450507669855</title></circle>
+<circle cx="263.72" cy="129.13" r="3" fill="#e45756" data-helios-index="72" data-helios-value="5.713882053489081" data-helios-label="73">
+<title>x: 73, y: 5.713882053489081</title></circle>
+<circle cx="274.81" cy="116.47" r="3" fill="#e45756" data-helios-index="76" data-helios-value="7.0742780782046815" data-helios-label="77">
+<title>x: 77, y: 7.0742780782046815</title></circle>
+<circle cx="280.36" cy="115.27" r="3" fill="#e45756" data-helios-index="78" data-helios-value="7.2031801478944395" data-helios-label="79">
+<title>x: 79, y: 7.2031801478944395</title></circle>
+<circle cx="288.68" cy="120.24" r="3" fill="#e45756" data-helios-index="81" data-helios-value="6.6696070315526885" data-helios-label="82">
+<title>x: 82, y: 6.6696070315526885</title></circle>
+<circle cx="291.46" cy="123.66" r="3" fill="#e45756" data-helios-index="82" data-helios-value="6.301024432664553" data-helios-label="83">
+<title>x: 83, y: 6.301024432664553</title></circle>
+<circle cx="302.55" cy="145.45" r="3" fill="#e45756" data-helios-index="86" data-helios-value="3.958338813878032" data-helios-label="87">
+<title>x: 87, y: 3.958338813878032</title></circle>
+<circle cx="305.33" cy="152.68" r="3" fill="#e45756" data-helios-index="87" data-helios-value="3.1816889524615655" data-helios-label="88">
+<title>x: 88, y: 3.1816889524615655</title></circle>
+<circle cx="316.42" cy="186.68" r="3" fill="#e45756" data-helios-index="91" data-helios-value="-0.4749556299015558" data-helios-label="92">
+<title>x: 92, y: -0.4749556299015558</title></circle>
+<circle cx="319.20" cy="196.06" r="3" fill="#e45756" data-helios-index="92" data-helios-value="-1.4833916998348715" data-helios-label="93">
+<title>x: 93, y: -1.4833916998348715</title></circle>
+<circle cx="330.29" cy="234.41" r="3" fill="#e45756" data-helios-index="96" data-helios-value="-5.607185061821713" data-helios-label="97">
+<title>x: 97, y: -5.607185061821713</title></circle>
+<circle cx="333.07" cy="243.75" r="3" fill="#e45756" data-helios-index="97" data-helios-value="-6.610814548362836" data-helios-label="98">
+<title>x: 98, y: -6.610814548362836</title></circle>
+<circle cx="344.16" cy="277.37" r="3" fill="#e45756" data-helios-index="101" data-helios-value="-10.225826483403058" data-helios-label="102">
+<title>x: 102, y: -10.225826483403058</title></circle>
+<circle cx="346.93" cy="284.43" r="3" fill="#e45756" data-helios-index="102" data-helios-value="-10.985439538799623" data-helios-label="103">
+<title>x: 103, y: -10.985439538799623</title></circle>
+<circle cx="358.03" cy="305.26" r="3" fill="#e45756" data-helios-index="106" data-helios-value="-13.224804330258957" data-helios-label="107">
+<title>x: 107, y: -13.224804330258957</title></circle>
+<circle cx="360.80" cy="308.35" r="3" fill="#e45756" data-helios-index="107" data-helios-value="-13.556994681768355" data-helios-label="108">
+<title>x: 108, y: -13.556994681768355</title></circle>
+<circle cx="369.13" cy="312.00" r="3" fill="#e45756" data-helios-index="110" data-helios-value="-13.949821145142494" data-helios-label="111">
+<title>x: 111, y: -13.949821145142494</title></circle>
+<circle cx="374.67" cy="309.65" r="3" fill="#e45756" data-helios-index="112" data-helios-value="-13.696752394202807" data-helios-label="113">
+<title>x: 113, y: -13.696752394202807</title></circle>
+<circle cx="385.77" cy="293.88" r="3" fill="#e45756" data-helios-index="116" data-helios-value="-12.00142434588098" data-helios-label="117">
+<title>x: 117, y: -12.00142434588098</title></circle>
+<circle cx="388.54" cy="287.83" r="3" fill="#e45756" data-helios-index="117" data-helios-value="-11.351444203323535" data-helios-label="118">
+<title>x: 118, y: -11.351444203323535</title></circle>
+<circle cx="399.64" cy="256.93" r="3" fill="#e45756" data-helios-index="121" data-helios-value="-8.028799778406103" data-helios-label="122">
+<title>x: 122, y: -8.028799778406103</title></circle>
+<circle cx="402.41" cy="247.89" r="3" fill="#e45756" data-helios-index="122" data-helios-value="-7.0567305689569295" data-helios-label="123">
+<title>x: 123, y: -7.0567305689569295</title></circle>
+<circle cx="413.51" cy="209.01" r="3" fill="#e45756" data-helios-index="126" data-helios-value="-2.8759529904675376" data-helios-label="127">
+<title>x: 127, y: -2.8759529904675376</title></circle>
+<circle cx="416.28" cy="199.07" r="3" fill="#e45756" data-helios-index="127" data-helios-value="-1.8069183334996317" data-helios-label="128">
+<title>x: 128, y: -1.8069183334996317</title></circle>
+<circle cx="430.15" cy="152.62" r="3" fill="#e45756" data-helios-index="132" data-helios-value="3.1871959327389" data-helios-label="133">
+<title>x: 133, y: 3.1871959327389</title></circle>
+<circle cx="432.92" cy="144.59" r="3" fill="#e45756" data-helios-index="133" data-helios-value="4.050982270866504" data-helios-label="134">
+<title>x: 134, y: 4.050982270866504</title></circle>
+<circle cx="444.02" cy="119.09" r="3" fill="#e45756" data-helios-index="137" data-helios-value="6.793097139710053" data-helios-label="138">
+<title>x: 138, y: 6.793097139710053</title></circle>
+<circle cx="446.79" cy="114.65" r="3" fill="#e45756" data-helios-index="138" data-helios-value="7.270389527098253" data-helios-label="139">
+<title>x: 139, y: 7.270389527098253</title></circle>
+<circle cx="457.89" cy="105.71" r="3" fill="#e45756" data-helios-index="142" data-helios-value="8.231804761935505" data-helios-label="143">
+<title>x: 143, y: 8.231804761935505</title></circle>
+<circle cx="460.66" cy="105.74" r="3" fill="#e45756" data-helios-index="143" data-helios-value="8.227957086896911" data-helios-label="144">
+<title>x: 144, y: 8.227957086896911</title></circle>
+<circle cx="471.76" cy="114.69" r="3" fill="#e45756" data-helios-index="147" data-helios-value="7.266261746134802" data-helios-label="148">
+<title>x: 148, y: 7.266261746134802</title></circle>
+<circle cx="474.53" cy="118.96" r="3" fill="#e45756" data-helios-index="148" data-helios-value="6.806388261283567" data-helios-label="149">
+<title>x: 149, y: 6.806388261283567</title></circle>
+<circle cx="485.63" cy="142.68" r="3" fill="#e45756" data-helios-index="152" data-helios-value="4.256787454544563" data-helios-label="153">
+<title>x: 153, y: 4.256787454544563</title></circle>
+<circle cx="488.40" cy="149.91" r="3" fill="#e45756" data-helios-index="153" data-helios-value="3.4790710761963872" data-helios-label="154">
+<title>x: 154, y: 3.4790710761963872</title></circle>
+<circle cx="499.50" cy="181.61" r="3" fill="#e45756" data-helios-index="157" data-helios-value="0.07007592541022951" data-helios-label="158">
+<title>x: 158, y: 0.07007592541022951</title></circle>
+<circle cx="502.27" cy="189.79" r="3" fill="#e45756" data-helios-index="158" data-helios-value="-0.8086384564599702" data-helios-label="159">
+<title>x: 159, y: -0.8086384564599702</title></circle>
+<circle cx="513.37" cy="220.73" r="3" fill="#e45756" data-helios-index="162" data-helios-value="-4.1359176496972125" data-helios-label="163">
+<title>x: 163, y: -4.1359176496972125</title></circle>
+<circle cx="516.14" cy="227.59" r="3" fill="#e45756" data-helios-index="163" data-helios-value="-4.873807986880364" data-helios-label="164">
+<title>x: 164, y: -4.873807986880364</title></circle>
+<circle cx="527.24" cy="249.21" r="3" fill="#e45756" data-helios-index="167" data-helios-value="-7.198469438602016" data-helios-label="168">
+<title>x: 168, y: -7.198469438602016</title></circle>
+<circle cx="530.01" cy="252.84" r="3" fill="#e45756" data-helios-index="168" data-helios-value="-7.588542218816159" data-helios-label="169">
+<title>x: 169, y: -7.588542218816159</title></circle>
+<circle cx="541.11" cy="258.88" r="3" fill="#e45756" data-helios-index="172" data-helios-value="-8.237748082538156" data-helios-label="173">
+<title>x: 173, y: -8.237748082538156</title></circle>
+<circle cx="543.88" cy="258.15" r="3" fill="#e45756" data-helios-index="173" data-helios-value="-8.159108925343984" data-helios-label="174">
+<title>x: 174, y: -8.159108925343984</title></circle>
+<circle cx="554.97" cy="246.20" r="3" fill="#e45756" data-helios-index="177" data-helios-value="-6.8751478842917155" data-helios-label="178">
+<title>x: 178, y: -6.8751478842917155</title></circle>
+<circle cx="557.75" cy="241.07" r="3" fill="#e45756" data-helios-index="178" data-helios-value="-6.32317092797552" data-helios-label="179">
+<title>x: 179, y: -6.32317092797552</title></circle>
+<circle cx="568.84" cy="213.22" r="3" fill="#e45756" data-helios-index="182" data-helios-value="-3.3287729192714126" data-helios-label="183">
+<title>x: 183, y: -3.3287729192714126</title></circle>
+<circle cx="571.62" cy="204.74" r="3" fill="#e45756" data-helios-index="183" data-helios-value="-2.4167696745409715" data-helios-label="184">
+<title>x: 184, y: -2.4167696745409715</title></circle>
+<circle cx="582.71" cy="167.04" r="3" fill="#e45756" data-helios-index="187" data-helios-value="1.6373683886884849" data-helios-label="188">
+<title>x: 188, y: 1.6373683886884849</title></circle>
+<circle cx="585.49" cy="157.10" r="3" fill="#e45756" data-helios-index="188" data-helios-value="2.7054013555075485" data-helios-label="189">
+<title>x: 189, y: 2.7054013555075485</title></circle>
+<circle cx="596.58" cy="118.11" r="3" fill="#e45756" data-helios-index="192" data-helios-value="6.898077544045902" data-helios-label="193">
+<title>x: 193, y: 6.898077544045902</title></circle>
+<circle cx="599.36" cy="109.01" r="3" fill="#e45756" data-helios-index="193" data-helios-value="7.876970791623368" data-helios-label="194">
+<title>x: 194, y: 7.876970791623368</title></circle>
+<circle cx="613.23" cy="71.56" r="3" fill="#e45756" data-helios-index="198" data-helios-value="11.903487878349765" data-helios-label="199">
+<title>x: 199, y: 11.903487878349765</title></circle>
+<circle cx="616.00" cy="66.18" r="3" fill="#e45756" data-helios-index="199" data-helios-value="12.48186914559006" data-helios-label="200">
+<title>x: 200, y: 12.48186914559006</title></circle>
+<text x="340" y="24" text-anchor="middle" font-size="18" font-family="sans-serif" fill="#1f2937" class="helios-text">Helios Lang Native SVG — Damped Wave</text>
+<line x1="64" y1="312" x2="616" y2="312" stroke="#1f2937" class="helios-axis" stroke-width="1.5" />
+<line x1="64" y1="56" x2="64" y2="312" stroke="#1f2937" class="helios-axis" stroke-width="1.5" />
+</svg>

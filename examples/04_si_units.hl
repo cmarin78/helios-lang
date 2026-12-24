@@ -1,0 +1,11 @@
+fn main() {
+    // Zero-cost SI dimensional units verified at compile time.
+    let power_ratio = 5.0kilowatt / 500.0watt;
+    let inferred_ratio: Real = 5.0kilowatt / 500.0watt;
+    let dist = 120.0meter;
+    let elapsed = 4.0second;
+    let speed = dist / elapsed;
+    print(power_ratio);
+    print(inferred_ratio);
+    print(speed);
+}

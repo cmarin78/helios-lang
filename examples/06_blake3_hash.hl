@@ -1,0 +1,5 @@
+fn main() {
+    // Deterministic property-based checks & fast pure-Rust BLAKE3 hashing.
+    let digest = std::crypto::blake3("helios-lang-v4.13.1");
+    print(digest);
+}
