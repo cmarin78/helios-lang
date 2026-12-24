@@ -1,0 +1,10 @@
+fn main() with sys {
+    // `sys` permits spawning a process, but without `fs` the Linux kernel
+    // seccomp-BPF filter denies filesystem metadata syscalls with EPERM.
+    match std::process::run_input("cat", "hello from helios\n") {
+        case Ok(output):
+            print(output);
+        case Error(reason):
+            print(reason);
+    }
+}

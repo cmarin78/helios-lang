@@ -1,0 +1,9 @@
+// Run with: helios test examples/03_property_test.hl
+
+fn prop_add_commutative(a: Integer, b: Integer) -> Boolean {
+    return a + b == b + a;
+}
+
+fn prop_double_even(n: Integer) -> Boolean {
+    return (n * 2) % 2 == 0;
+}
