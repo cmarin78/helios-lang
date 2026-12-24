@@ -31,7 +31,7 @@
 
 Permissions don't live in a prompt or a YAML file — **they live in the compiler and the kernel**, right alongside compile-time SI physics:
 
-```helios
+```rust
 // Zero-cost SI units: mismatches fail at compile time (DIM001).
 let power_ratio = 5.0kilowatt / 500.0watt;   // -> 10
 let speed = 120.0meter / 4.0second;          // -> 30 meter/second
@@ -45,6 +45,53 @@ fn main() with sys {
     }
 }
 ```
+
+> *(Code blocks use `rust` syntax highlighting on GitHub since GitHub Linguist does not yet ship a native `.hl` grammar.)*
+
+### More Syntax Highlights (All Verified with `v4.13.1`)
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+**Property-Based Testing (`prop_*`)**
+
+```rust
+// helios test --cases 500 --seed 42
+fn prop_add_commutative(
+    a: Integer,
+    b: Integer,
+) -> Boolean {
+    return a + b == b + a;
+}
+
+fn prop_double_even(n: Integer) -> Boolean {
+    return (n * 2) % 2 == 0;
+}
+```
+
+</td>
+<td width="50%" valign="top">
+
+**Native SVG + Fast BLAKE3**
+
+```rust
+fn main() with fs {
+    let svg = std::chart::to_svg_line_decimated(
+        series, 80, "Damped Wave",
+    );
+    match std::filesystem::write_text("wave.svg", svg) {
+        case Ok(bytes): print(bytes);
+        case Error(err): print(err);
+    }
+}
+
+let digest = std::crypto::blake3("helios-lang-v4.13.1");
+```
+
+</td>
+</tr>
+</table>
 
 ---
 
