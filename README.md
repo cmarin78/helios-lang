@@ -74,7 +74,35 @@ Verify checksum with `SHA256SUMS.txt` from the [v4.13.1 Release](https://github.
 
 ---
 
+## Security by Construction (7-Effect Law → `seccomp-BPF`)
+
+<p align="center">
+  <img src="assets/effects-sandbox.svg" alt="Helios Lang 7-effect law compiled to Linux seccomp-BPF sandbox" width="100%">
+</p>
+
+---
+
+## Built-in Book, Manual & Developer Tools
+
+No separate docs site required — the book, manual, and agent contract ship **inside the binary**, offline:
+
+| Command | What it opens |
+|---|---|
+| `helios doc` | Browse the stdlib reference (`158` modules, `2,015` rules) and the book |
+| `helios man` | Read the platform & system manual |
+| `helios explain <code>` | Explain compiler diagnostics or library rules |
+| `helios --agent` | 10-line machine bootstrap contract (`helios.learn.v1`, offline) |
+| `helios learn --summary` | The whole language in one page |
+| `helios repl` / `helios notebook` | Interactive REPL and notebook runner/exporter |
+| `helios doctor` | Audit toolchain and machine workspace |
+
+---
+
 ## Benchmarks — Wins, Ties & Honest Losses
+
+<p align="center">
+  <img src="assets/benchmarks-hero.svg" alt="Helios Lang v4.13.1 verified benchmark charts" width="100%">
+</p>
 
 Reference runs: **Rust `1.98.0`**, **Go `1.27.0`**, **C/GCC `16.2.0`**, **Python `3.15.3`**. Full tables & methodology in [`docs/benchmarks.md`](docs/benchmarks.md).
 

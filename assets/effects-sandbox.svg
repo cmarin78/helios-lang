@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-label="Helios Lang 7-effect law compiled to Linux seccomp-BPF sandbox">
+  <title>Helios Lang — 7-Effect Law to Linux seccomp-BPF</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22c55e"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="360" rx="14" fill="url(#bg)" stroke="#1e293b" stroke-width="1.5"/>
+
+  <text x="36" y="42" fill="#f8fafc" font-family="ui-sans-serif,system-ui,sans-serif" font-size="18" font-weight="700">Security by Construction: 7-Effect Law → Linux seccomp-BPF</text>
+  <text x="36" y="64" fill="#94a3b8" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12.5">Permissions live in the compiler and the kernel — not in a prompt or YAML file (TSYNC enforced before main runs).</text>
+
+  <!-- Column 1: 7 effects -->
+  <rect x="36" y="92" width="236" height="232" rx="10" fill="#0f172a" stroke="#334155"/>
+  <text x="154" y="118" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace,monospace" font-size="12" font-weight="700">7-EFFECT LAW (TYPECK)</text>
+
+  <g font-family="ui-monospace,monospace" font-size="12.5" font-weight="600">
+    <rect x="56" y="134" width="90" height="28" rx="6" fill="#172554" stroke="#3b82f6"/>
+    <text x="101" y="152" text-anchor="middle" fill="#bfdbfe">cloud</text>
+    <rect x="160" y="134" width="92" height="28" rx="6" fill="#1e293b" stroke="#475569"/>
+    <text x="206" y="152" text-anchor="middle" fill="#94a3b8">fs</text>
+
+    <rect x="56" y="172" width="90" height="28" rx="6" fill="#1e293b" stroke="#475569"/>
+    <text x="101" y="190" text-anchor="middle" fill="#94a3b8">net</text>
+    <rect x="160" y="172" width="92" height="28" rx="6" fill="#1e293b" stroke="#475569"/>
+    <text x="206" y="190" text-anchor="middle" fill="#94a3b8">time</text>
+
+    <rect x="56" y="210" width="90" height="28" rx="6" fill="#14532d" stroke="#22c55e"/>
+    <text x="101" y="228" text-anchor="middle" fill="#bbf7d0">sys</text>
+    <rect x="160" y="210" width="92" height="28" rx="6" fill="#1e293b" stroke="#475569"/>
+    <text x="206" y="228" text-anchor="middle" fill="#94a3b8">io</text>
+
+    <rect x="56" y="248" width="196" height="28" rx="6" fill="#1e293b" stroke="#475569"/>
+    <text x="154" y="266" text-anchor="middle" fill="#94a3b8">rand</text>
+  </g>
+  <text x="154" y="304" text-anchor="middle" fill="#64748b" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11">Example: fn main() with sys</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="274" y1="208" x2="328" y2="208" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Column 2: BPF Filter -->
+  <rect x="334" y="92" width="234" height="232" rx="10" fill="#0f172a" stroke="url(#accent)" stroke-width="1.5"/>
+  <text x="451" y="118" text-anchor="middle" fill="#c4b5fd" font-family="ui-monospace,monospace" font-size="12" font-weight="700">SECCOMP-BPF FILTER</text>
+
+  <g font-family="ui-monospace,monospace" font-size="11.5" fill="#e2e8f0">
+    <rect x="352" y="138" width="198" height="34" rx="6" fill="#1e1b4b" stroke="#4f46e5"/>
+    <text x="451" y="159" text-anchor="middle">SECCOMP_FILTER_FLAG_TSYNC</text>
+
+    <rect x="352" y="182" width="198" height="34" rx="6" fill="#1e293b" stroke="#475569"/>
+    <text x="451" y="203" text-anchor="middle">x32 ABI blocked (0x4000_0000)</text>
+
+    <rect x="352" y="226" width="198" height="34" rx="6" fill="#1e293b" stroke="#475569"/>
+    <text x="451" y="247" text-anchor="middle">fchmodat2(452) gated by fs</text>
+
+    <rect x="352" y="270" width="198" height="34" rx="6" fill="#1e293b" stroke="#475569"/>
+    <text x="451" y="291" text-anchor="middle">io_uring: sys &amp;&amp; fs &amp;&amp; net</text>
+  </g>
+
+  <!-- Arrows 2 -> 3 -->
+  <line x1="570" y1="158" x2="624" y2="158" stroke="#22c55e" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <line x1="570" y1="262" x2="624" y2="262" stroke="#ef4444" stroke-width="2" marker-end="url(#arrRed)"/>
+
+  <!-- Column 3: Kernel Outcomes -->
+  <rect x="630" y="92" width="294" height="114" rx="10" fill="#052e16" stroke="#16a34a"/>
+  <text x="650" y="118" fill="#4ade80" font-family="ui-monospace,monospace" font-size="12" font-weight="700">✓ ALLOWED (DECLARED: sys)</text>
+  <text x="650" y="144" fill="#dcfce7" font-family="ui-monospace,monospace" font-size="12">execve · clone · wait4</text>
+  <text x="650" y="168" fill="#86efac" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11.5">Worst-case BPF size: 283 (x86_64) / 269 (aarch64)</text>
+  <text x="650" y="188" fill="#86efac" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11.5">Budget ceiling: ≤ 512 instructions</text>
+
+  <rect x="630" y="218" width="294" height="106" rx="10" fill="#450a0a" stroke="#dc2626"/>
+  <text x="650" y="244" fill="#f87171" font-family="ui-monospace,monospace" font-size="12" font-weight="700">✕ EPERM — DENIED BY KERNEL</text>
+  <text x="650" y="270" fill="#fee2e2" font-family="ui-monospace,monospace" font-size="12">newfstatat · statx · openat</text>
+  <text x="650" y="294" fill="#fca5a5" font-family="ui-monospace,monospace" font-size="12">socket · io_uring_setup(425)</text>
+  <text x="650" y="313" fill="#fecaca" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11">Rejected before the syscall executes (errno = EPERM)</text>
+</svg>
