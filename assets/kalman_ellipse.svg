@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480"><style>
+:root, svg {
+  --bg: #ffffff;
+  --text: #1f2937;
+  --text-muted: #6b7280;
+  --grid: #e5e7eb;
+  --border: #cbd5e1;
+}
+@media (prefers-color-scheme: dark) {
+  :root, svg {
+    --bg: #1e1e2e;
+    --text: #cdd6f4;
+    --text-muted: #a6adc8;
+    --grid: #313244;
+    --border: #45475a;
+  }
+}
+.helios-bg { fill: #ffffff; fill: var(--bg); }
+.helios-text { fill: #1f2937; fill: var(--text); }
+.helios-text-muted { fill: #6b7280; fill: var(--text-muted); }
+.helios-axis { stroke: #1f2937; stroke: var(--text); }
+.helios-grid { stroke: #e5e7eb; stroke: var(--grid); }
+.helios-border { stroke: #cbd5e1; stroke: var(--border); }
+.helios-surface { fill: #ffffff; fill: var(--bg); stroke: #cbd5e1; stroke: var(--border); }
+.helios-separator { stroke: #ffffff; stroke: var(--bg); }
+</style>
+<rect width="640" height="480" class="bg"/><text x="56" y="32" class="fg" font-family="monospace" font-size="16" font-weight="bold">Vehicle Kinematic Uncertainty (1sigma, 2sigma, 3sigma)</text><text x="56" y="48" class="muted" font-family="monospace" font-size="11">center=(7.78, 15.06)  θ=87.0°  λ₁=0.952  λ₂=0.182</text><line x1="56.0" y1="56" x2="56.0" y2="424" class="grid" stroke-dasharray="3,3"/><line x1="56" y1="424.0" x2="584" y2="424.0" class="grid" stroke-dasharray="3,3"/><line x1="144.0" y1="56" x2="144.0" y2="424" class="grid" stroke-dasharray="3,3"/><line x1="56" y1="362.7" x2="584" y2="362.7" class="grid" stroke-dasharray="3,3"/><line x1="232.0" y1="56" x2="232.0" y2="424" class="grid" stroke-dasharray="3,3"/><line x1="56" y1="301.3" x2="584" y2="301.3" class="grid" stroke-dasharray="3,3"/><line x1="320.0" y1="56" x2="320.0" y2="424" class="grid" stroke-dasharray="3,3"/><line x1="56" y1="240.0" x2="584" y2="240.0" class="grid" stroke-dasharray="3,3"/><line x1="408.0" y1="56" x2="408.0" y2="424" class="grid" stroke-dasharray="3,3"/><line x1="56" y1="178.7" x2="584" y2="178.7" class="grid" stroke-dasharray="3,3"/><line x1="496.0" y1="56" x2="496.0" y2="424" class="grid" stroke-dasharray="3,3"/><line x1="56" y1="117.3" x2="584" y2="117.3" class="grid" stroke-dasharray="3,3"/><line x1="584.0" y1="56" x2="584.0" y2="424" class="grid" stroke-dasharray="3,3"/><line x1="56" y1="56.0" x2="584" y2="56.0" class="grid" stroke-dasharray="3,3"/><rect x="56" y="56" width="528" height="368" fill="none" class="axis" stroke-width="1.5"/><circle cx="320.0" cy="240.0" r="4" fill="#3b82f6"/><line x1="312" y1="240.0" x2="328" y2="240.0" stroke="#3b82f6" stroke-width="1.5"/><line x1="320.0" y1="232" x2="320.0" y2="248" stroke="#3b82f6" stroke-width="1.5"/><ellipse cx="320.0" cy="240.0" rx="58.7" ry="25.6" fill="#10b981" fill-opacity="0.12" stroke="#10b981" stroke-width="2" transform="rotate(-87.02 320.0 240.0)"/><ellipse cx="320.0" cy="240.0" rx="117.3" ry="51.3" fill="#f59e0b" fill-opacity="0.12" stroke="#f59e0b" stroke-width="2" transform="rotate(-87.02 320.0 240.0)"/><ellipse cx="320.0" cy="240.0" rx="176.0" ry="76.9" fill="#ef4444" fill-opacity="0.12" stroke="#ef4444" stroke-width="2" transform="rotate(-87.02 320.0 240.0)"/><line x1="310.8467290099101" y1="415.7618207409731" x2="329.1532709900899" y2="64.23817925902685" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4,2"/><line x1="396.828725150002" y1="244.00106313280338" x2="243.171274849998" y2="235.99893686719662" stroke="#a855f7" stroke-width="1.5" stroke-dasharray="4,2"/><rect x="454" y="70" width="120" height="68" fill="#1e293b" fill-opacity="0.75" rx="4" class="axis"/><circle cx="466" cy="86" r="4" fill="#10b981"/><text x="478" y="89.5" fill="#e2e8f0" font-family="monospace" font-size="11">1.0σ confidence</text><circle cx="466" cy="102" r="4" fill="#f59e0b"/><text x="478" y="105.5" fill="#e2e8f0" font-family="monospace" font-size="11">2.0σ confidence</text><circle cx="466" cy="118" r="4" fill="#ef4444"/><text x="478" y="121.5" fill="#e2e8f0" font-family="monospace" font-size="11">3.0σ confidence</text></svg>

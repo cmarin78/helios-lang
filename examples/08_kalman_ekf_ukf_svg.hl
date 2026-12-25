@@ -1,0 +1,63 @@
+// 08_kalman_ekf_ukf_svg.hl — Optimal State Estimation & Sensor Filtering
+// Run with: helios run examples/08_kalman_ekf_ukf_svg.hl
+//
+// Demonstrates std::kalman: 1D filter, EKF predict/update, UKF sigma points,
+// Mahalanobis outlier gating, and native covariance ellipse SVG export.
+
+fn main() with fs {
+    print("=== Helios Lang: Multidimensional State Estimation (std::kalman) ===");
+
+    // 1. Classical 1D Kalman filter
+    let noisy = [10.2, 10.8, 9.5, 11.1, 10.4, 9.8, 10.6];
+    let filtered = std::kalman::filter_1d(noisy, 10.0, 1.0, 0.05, 0.2);
+    let residuals = std::kalman::innovation(noisy, filtered);
+    print("1D samples:");
+    print(std::list::len(filtered));
+    print("Latest 1D residual:");
+    print(residuals[std::list::len(residuals) - 1]);
+
+    // 2. Extended Kalman Filter (constant velocity: [position (m), velocity (m/s)])
+    let x = [0.0, 15.0];
+    let p = [[2.0, 0.0], [0.0, 1.0]];
+    let dt = 0.5;
+    let f = [[1.0, dt], [0.0, 1.0]];
+    let q = [[0.05, 0.0], [0.0, 0.05]];
+
+    let pred = std::kalman::ekf_predict(x, p, f, q);
+    let x_pred = pred[0];
+    let p_pred = std::list::slice(pred, 1, 3);
+
+    // Update with radar observation z = [7.8]
+    let updated = std::kalman::ekf_update(x_pred, p_pred, [7.8], [[1.0, 0.0]], [[0.2]]);
+    let x_est = updated[0];
+    let p_est = std::list::slice(updated, 1, 3);
+
+    print("EKF updated state (pos, vel):");
+    print(x_est[0]);
+    print(x_est[1]);
+
+    // 3. UKF sigma points + Mahalanobis outlier gating
+    let sigmas = std::kalman::ukf_sigma_points(x_est, p_est, 0.001, 0.0);
+    print("UKF sigma points:");
+    print(std::list::len(sigmas));
+
+    print("Mahalanobis (nominal vs outlier):");
+    print(std::kalman::mahalanobis([7.75, 15.1], x_est, p_est));
+    print(std::kalman::mahalanobis([15.0, 15.0], x_est, p_est));
+
+    // 4. Native covariance ellipse SVG (no external plotting library)
+    let svg = std::kalman::covariance_ellipse_svg(
+        x_est,
+        p_est,
+        [1.0, 2.0, 3.0],
+        "Vehicle Kinematic Uncertainty (1sigma, 2sigma, 3sigma)"
+    );
+    match std::filesystem::write_text("kalman_ellipse.svg", svg) {
+        case Ok(bytes): {
+            print("Saved kalman_ellipse.svg bytes:");
+            print(bytes);
+        }
+        case Error(err):
+            print(err);
+    }
+}

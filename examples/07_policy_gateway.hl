@@ -1,0 +1,54 @@
+// 07_policy_gateway.hl — Multi-Tenant Policy Gateway
+// Run with: helios run examples/07_policy_gateway.hl
+//
+// Demonstrates constant-time BLAKE3 authentication (401), token-bucket
+// rate limiting (429 + refill), payload quota enforcement (403), route
+// parameter capture, 404 handling, and OpenTelemetry JSON metrics.
+
+fn main() {
+    print("=== Helios Lang: Multi-Tenant Policy Gateway ===");
+
+    let gw = std::gateway::create() ?? 0;
+    print(std::gateway::route_add(gw, "GET", "/api/v1/clusters/:id/nodes/:node", "node"));
+    print(std::gateway::route_add(gw, "POST", "/api/v1/clusters", "create_cluster"));
+
+    // Register tenant policies using BLAKE3 digests (never plaintext keys)
+    let client_key = "acme-api-secret";
+    let metrics_key = "metrics-agent-secret";
+    print(std::gateway::policy_add(gw, "api-client", std::crypto::blake3(client_key), 2, 1, 65536, 1000));
+    print(std::gateway::policy_add(gw, "metrics-agent", std::crypto::blake3(metrics_key), 8, 4, 65536, 1000));
+
+    // Constant-time key verification
+    print("auth valid / invalid:");
+    print(std::gateway::auth_verify(gw, "api-client", client_key));
+    print(std::gateway::auth_verify(gw, "api-client", "wrong-key"));
+
+    // 200 OK (captures :id and :node)
+    print("allowed (200):");
+    print(std::gateway::policy_eval(gw, "api-client", "GET", "/api/v1/clusters/prod-1/nodes/blue", client_key, 0, 128, 8));
+
+    // 401 Unauthorized
+    print("wrong key (401):");
+    print(std::gateway::policy_eval(gw, "api-client", "GET", "/api/v1/clusters/prod-1/nodes/blue", "wrong-key", 0, 128, 8));
+
+    // Second burst token -> 200 OK, third -> 429 Rate Limited
+    print("burst 2 (200):");
+    print(std::gateway::policy_eval(gw, "api-client", "GET", "/api/v1/clusters/prod-1/nodes/blue", client_key, 0, 128, 8));
+    print("burst 3 (429):");
+    print(std::gateway::policy_eval(gw, "api-client", "GET", "/api/v1/clusters/prod-1/nodes/blue", client_key, 0, 128, 8));
+
+    // After 1000 ms refill -> 200 OK again
+    print("after refill (200):");
+    print(std::gateway::policy_eval(gw, "api-client", "GET", "/api/v1/clusters/prod-1/nodes/blue", client_key, 1000, 128, 8));
+
+    // 403 Quota Exceeded & 404 Not Found
+    print("oversized payload (403):");
+    print(std::gateway::policy_eval(gw, "metrics-agent", "GET", "/api/v1/clusters/prod-1/nodes/blue", metrics_key, 0, 65537, 8));
+    print("unknown route (404):");
+    print(std::gateway::policy_eval(gw, "metrics-agent", "GET", "/api/v1/unknown", metrics_key, 0, 128, 8));
+
+    // OpenTelemetry JSON metrics
+    print("otlp metrics:");
+    print(std::gateway::otlp_metrics(gw));
+    print(std::gateway::close(gw));
+}

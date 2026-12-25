@@ -171,11 +171,14 @@ Reference runs: **Rust `1.98.0`**, **Go `1.27.0`**, **C/GCC `16.2.0`**, **Python
 
 ## Native Accessible SVG Chart Output
 
-Generated directly by Helios Lang (`examples/05_native_svg_chart.hl`) with zero external libraries (`19.9 KB`, `role="img"`, `<title>`, `aria-label`):
+Generated directly by Helios Lang with zero external libraries — decimated line plot (`examples/05_native_svg_chart.hl`, `19.9 KB`) and multidimensional Kalman covariance confidence ellipses (`examples/08_kalman_ekf_ukf_svg.hl`, `4.0 KB`):
 
-<p align="center">
-  <img src="assets/wave.svg" alt="Helios Lang Native SVG — Damped Wave" width="80%">
-</p>
+<table>
+<tr>
+<td width="50%"><img src="assets/wave.svg" alt="Helios Lang Native SVG — Damped Wave" width="100%"></td>
+<td width="50%"><img src="assets/kalman_ellipse.svg" alt="Helios Lang Native SVG — Kalman Covariance Ellipses" width="100%"></td>
+</tr>
+</table>
 
 ---
 
@@ -191,6 +194,9 @@ Every example below was executed against **`helios v4.13.1`**:
 | [`04_si_units.hl`](examples/04_si_units.hl) | Zero-cost SI dimensional units | `10` / `10` / `30 meter/second` |
 | [`05_native_svg_chart.hl`](examples/05_native_svg_chart.hl) | Decimated accessible SVG chart generation | Wrote `19,963 B` `wave.svg` |
 | [`06_blake3_hash.hl`](examples/06_blake3_hash.hl) | Fast constant-time pure-Rust BLAKE3 | `6616d202a98dde42…75f24f` |
+| [`07_policy_gateway.hl`](examples/07_policy_gateway.hl) | Multi-tenant API gateway (BLAKE3 auth, token bucket `429`, quota `403`, `404`, OTel JSON) | `200 / 401 / 429 / 403 / 404` + OTel |
+| [`08_kalman_ekf_ukf_svg.hl`](examples/08_kalman_ekf_ukf_svg.hl) | 1D Kalman, EKF, UKF, Mahalanobis gating &amp; covariance ellipse SVG | `0.077` vs `16.92` + `4,002 B` SVG |
+| [`09_private_secret_vault.hl`](examples/09_private_secret_vault.hl) | Exclusive `0600 O_NOFOLLOW` secret create/read + overwrite refusal | `8 B` · second write refused |
 
 ---
 
