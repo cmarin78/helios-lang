@@ -27,6 +27,23 @@
 
 ---
 
+## What Is Helios Lang — And Why Does It Exist?
+
+**Helios Lang** is a statically typed, deterministic programming language built in pure Rust (`0` external C libraries) for **scientific computing, systems engineering, data streaming, and agent-era software**.
+
+It was built to solve four practical gaps that show up when you combine legacy ecosystems for real-world engineering and autonomous workloads:
+
+| Problem we kept hitting | How Helios Lang solves it |
+|---|---|
+| **Memory bugs, silent integer overflow & raw-number unit mistakes** (C/C++) | Checked arithmetic, length-tracked `Text` buffers, region-arena bounds, and **compile-time SI units** erased to raw `f64` at runtime (`DIM001` on mismatch). |
+| **Lifetime & borrow-checker friction for scientists and operators** (Rust) | Static **region-arena inference** with zero `'a` lifetime annotations in surface syntax. |
+| **Unpredictable GC pauses & hidden global I/O** (Go / JVM) | **Loop-iteration arena reclamation** (`0 ms` GC pauses) and a **bidirectional 7-effect law** (`cloud`, `fs`, `net`, `time`, `sys`, `io`, `rand`) compiled to Linux `seccomp-BPF`. |
+| **Slow interpreted loops & fragile C/CUDA dependency trees** (Python) | Single **canonical MIR** lowering to interpreter, Cranelift JIT, native AOT, WASM, ARM, and RISC-V with **byte-identical parity** (`652/652`) and zero C dependencies. |
+
+> **What it is *not*:** Helios Lang does not try to replace firewalls, cloud IAM, SIEMs, or PyTorch/CUDA training stacks. It is the **small, deterministic, kernel-confined language and runtime** you put *inside* hosts and containers so untrusted or autonomous logic cannot exceed the capabilities it declared.
+
+---
+
 ## The "Aha!" Moment in 10 Lines
 
 Permissions don't live in a prompt or a YAML file — **they live in the compiler and the kernel**, right alongside compile-time SI physics:
