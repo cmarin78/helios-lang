@@ -1,0 +1,20 @@
+fn main() with fs {
+    // Rich 2D radar + dark theme generated natively by std::chart
+    let cats = ["Throughput", "Memory RSS", "Determinism", "Startup", "Sandbox", "Parity"];
+    let helios_scores = [9.2, 9.8, 10.0, 9.6, 10.0, 10.0];
+    let baseline_scores = [7.8, 4.2, 6.5, 5.4, 5.0, 7.0];
+
+    let r_svg = std::chart::apply_theme(
+        std::chart::radar(
+            cats,
+            [helios_scores, baseline_scores],
+            ["Helios v4.13.1", "Legacy Stack"],
+            "Helios 2D Radar — Runtime Profile",
+        ),
+        "dark",
+    );
+    match std::filesystem::write_text("assets/helios_2d_radar.svg", r_svg) {
+        case Ok(bytes): print(bytes);
+        case Error(err): print(err);
+    }
+}

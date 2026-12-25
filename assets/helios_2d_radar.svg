@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="100%" preserveAspectRatio="xMidYMid meet" style="max-width:640px;height:auto" data-helios-kind="radar" data-helios-title="Helios 2D Radar — Runtime Profile" role="img" aria-label="Helios 2D Radar — Runtime Profile">
+<style>
+:root, svg {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --text: #e6edf3;
+  --text-muted: #8b949e;
+  --grid: #21262d;
+  --border: #30363d;
+  --series-1: #22d3ee;
+  --series-2: #a3e635;
+  --series-3: #fb923c;
+  --series-4: #f472b6;
+  --series-5: #38bdf8;
+}
+.helios-bg { fill: #0d1117; fill: var(--bg); }
+.helios-text { fill: #e6edf3; fill: var(--text); font-family: "Helvetica Neue", Arial, sans-serif; }
+.helios-text-muted { fill: #8b949e; fill: var(--text-muted); font-family: "Helvetica Neue", Arial, sans-serif; }
+.helios-axis { stroke: #e6edf3; stroke: var(--text); stroke-width: 1; }
+.helios-grid { stroke: #21262d; stroke: var(--grid); stroke-width: 0.5; }
+.helios-border { stroke: #30363d; stroke: var(--border); stroke-width: 1; }
+.helios-surface { fill: #161b22; fill: var(--surface); stroke: #30363d; stroke: var(--border); }
+.helios-separator { stroke: #0d1117; stroke: var(--bg); }
+.helios-panel-label { fill: #e6edf3; fill: var(--text); font-family: "Helvetica Neue", Arial, sans-serif; font-size: 13px; font-weight: 700; }
+</style>
+
+<title>Helios 2D Radar — Runtime Profile</title>
+<desc>Radar chart: 2 series, n = 6 axes, min = 4.20, max = 10</desc>
+<text x="320.00" y="24" text-anchor="middle" font-size="18" font-family="sans-serif" fill="#1f2937" class="helios-text">Helios 2D Radar — Runtime Profile</text>
+<rect width="100%" height="100%" fill="#ffffff" class="helios-bg" />
+<circle cx="340.00" cy="184.00" r="21.00" fill="none" stroke="#e5e7eb" class="helios-grid" stroke-width="1" />
+<circle cx="340.00" cy="184.00" r="42.00" fill="none" stroke="#e5e7eb" class="helios-grid" stroke-width="1" />
+<circle cx="340.00" cy="184.00" r="63.00" fill="none" stroke="#e5e7eb" class="helios-grid" stroke-width="1" />
+<circle cx="340.00" cy="184.00" r="84.00" fill="none" stroke="#e5e7eb" class="helios-grid" stroke-width="1" />
+<line x1="340.00" y1="184.00" x2="340.00" y2="100.00" stroke="#cbd5e1" class="helios-border" stroke-width="1" />
+<text x="340.00" y="88.00" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#6b7280" class="helios-text-muted">Throughput</text>
+<line x1="340.00" y1="184.00" x2="412.75" y2="142.00" stroke="#cbd5e1" class="helios-border" stroke-width="1" />
+<text x="426.60" y="138.00" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#6b7280" class="helios-text-muted">Memory RSS</text>
+<line x1="340.00" y1="184.00" x2="412.75" y2="226.00" stroke="#cbd5e1" class="helios-border" stroke-width="1" />
+<text x="426.60" y="238.00" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#6b7280" class="helios-text-muted">Determinism</text>
+<line x1="340.00" y1="184.00" x2="340.00" y2="268.00" stroke="#cbd5e1" class="helios-border" stroke-width="1" />
+<text x="340.00" y="288.00" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#6b7280" class="helios-text-muted">Startup</text>
+<line x1="340.00" y1="184.00" x2="267.25" y2="226.00" stroke="#cbd5e1" class="helios-border" stroke-width="1" />
+<text x="253.40" y="238.00" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#6b7280" class="helios-text-muted">Sandbox</text>
+<line x1="340.00" y1="184.00" x2="267.25" y2="142.00" stroke="#cbd5e1" class="helios-border" stroke-width="1" />
+<text x="253.40" y="138.00" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#6b7280" class="helios-text-muted">Parity</text>
+<polygon points="340.00,106.72 411.29,142.84 412.75,226.00 340.00,264.64 267.25,226.00 267.25,142.00" fill="var(--series-4)" fill-opacity="0.25" stroke="var(--series-4)" stroke-width="1.6" class="helios-radar-series" data-helios-series-index="0" data-helios-name="Helios v4.13.1" />
+<circle cx="340.00" cy="106.72" r="2.5" fill="var(--series-4)" class="helios-radar-point" data-helios-series-index="0" data-helios-metric="Throughput" data-helios-value="9.2" />
+<circle cx="411.29" cy="142.84" r="2.5" fill="var(--series-4)" class="helios-radar-point" data-helios-series-index="0" data-helios-metric="Memory RSS" data-helios-value="9.8" />
+<circle cx="412.75" cy="226.00" r="2.5" fill="var(--series-4)" class="helios-radar-point" data-helios-series-index="0" data-helios-metric="Determinism" data-helios-value="10" />
+<circle cx="340.00" cy="264.64" r="2.5" fill="var(--series-4)" class="helios-radar-point" data-helios-series-index="0" data-helios-metric="Startup" data-helios-value="9.6" />
+<circle cx="267.25" cy="226.00" r="2.5" fill="var(--series-4)" class="helios-radar-point" data-helios-series-index="0" data-helios-metric="Sandbox" data-helios-value="10" />
+<circle cx="267.25" cy="142.00" r="2.5" fill="var(--series-4)" class="helios-radar-point" data-helios-series-index="0" data-helios-metric="Parity" data-helios-value="10" />
+<polygon points="340.00,118.48 370.55,166.36 387.28,211.30 340.00,229.36 303.63,205.00 289.08,154.60" fill="var(--series-5)" fill-opacity="0.25" stroke="var(--series-5)" stroke-width="1.6" class="helios-radar-series" data-helios-series-index="1" data-helios-name="Legacy Stack" />
+<circle cx="340.00" cy="118.48" r="2.5" fill="var(--series-5)" class="helios-radar-point" data-helios-series-index="1" data-helios-metric="Throughput" data-helios-value="7.8" />
+<circle cx="370.55" cy="166.36" r="2.5" fill="var(--series-5)" class="helios-radar-point" data-helios-series-index="1" data-helios-metric="Memory RSS" data-helios-value="4.2" />
+<circle cx="387.28" cy="211.30" r="2.5" fill="var(--series-5)" class="helios-radar-point" data-helios-series-index="1" data-helios-metric="Determinism" data-helios-value="6.5" />
+<circle cx="340.00" cy="229.36" r="2.5" fill="var(--series-5)" class="helios-radar-point" data-helios-series-index="1" data-helios-metric="Startup" data-helios-value="5.4" />
+<circle cx="303.63" cy="205.00" r="2.5" fill="var(--series-5)" class="helios-radar-point" data-helios-series-index="1" data-helios-metric="Sandbox" data-helios-value="5" />
+<circle cx="289.08" cy="154.60" r="2.5" fill="var(--series-5)" class="helios-radar-point" data-helios-series-index="1" data-helios-metric="Parity" data-helios-value="7" />
+<rect x="496.00" y="64.00" width="120.00" height="48.00" fill="#ffffff" stroke="#cbd5e1" class="helios-surface" stroke-width="1" />
+<rect x="504.00" y="68.00" width="12" height="12" fill="var(--series-4)" data-helios-series-index="0" />
+<text x="522.00" y="78.00" font-size="12" font-family="sans-serif" fill="#1f2937" class="helios-text">Helios v4.13.1</text>
+<rect x="504.00" y="88.00" width="12" height="12" fill="var(--series-5)" data-helios-series-index="1" />
+<text x="522.00" y="98.00" font-size="12" font-family="sans-serif" fill="#1f2937" class="helios-text">Legacy Stack</text>
+</svg>

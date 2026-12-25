@@ -271,7 +271,15 @@ Generated directly by Helios Lang with zero external libraries — decimated lin
 <td width="50%"><img src="assets/wave.svg" alt="Helios Lang Native SVG — Damped Wave" width="100%"></td>
 <td width="50%"><img src="assets/kalman_ellipse.svg" alt="Helios Lang Native SVG — Kalman Covariance Ellipses" width="100%"></td>
 </tr>
+<tr>
+<td width="50%"><img src="assets/helios_2d_radar.svg" alt="Helios Lang Native 2D Radar — Runtime Profile" width="100%"></td>
+<td width="50%"><img src="assets/helios_3d_native.svg" alt="Helios Lang Native 3D Surface — Pure .hl to SVG" width="100%"></td>
+</tr>
 </table>
+
+<p align="center">
+  2D Radar (<a href="examples/11_rich_2d_charts.hl"><code>examples/11_rich_2d_charts.hl</code></a>) &amp; 3D Isometric Surface (<a href="examples/10_3d_surface_svg.hl"><code>examples/10_3d_surface_svg.hl</code></a>) — both compiled and rendered natively by <code>helios v4.13.1</code> with zero external dependencies.
+</p>
 
 ### 3D Surface Projection &amp; Interactive Viewer
 
@@ -300,6 +308,8 @@ Every example below was executed against **`helios v4.13.1`**:
 | [`07_policy_gateway.hl`](examples/07_policy_gateway.hl) | Multi-tenant API gateway (BLAKE3 auth, token bucket `429`, quota `403`, `404`, OTel JSON) | `200 / 401 / 429 / 403 / 404` + OTel |
 | [`08_kalman_ekf_ukf_svg.hl`](examples/08_kalman_ekf_ukf_svg.hl) | 1D Kalman, EKF, UKF, Mahalanobis gating &amp; covariance ellipse SVG | `0.077` vs `16.92` + `4,002 B` SVG |
 | [`09_private_secret_vault.hl`](examples/09_private_secret_vault.hl) | Exclusive `0600 O_NOFOLLOW` secret create/read + overwrite refusal | `8 B` · second write refused |
+| [`10_3d_surface_svg.hl`](examples/10_3d_surface_svg.hl) | Pure Helios 3D isometric damped surface projection to native SVG | Wrote `147,712 B` `helios_3d_native.svg` |
+| [`11_rich_2d_charts.hl`](examples/11_rich_2d_charts.hl) | Dark-themed 2D radar chart via `std::chart::radar` + `apply_theme` | Wrote `6,962 B` `helios_2d_radar.svg` |
 
 ---
 
