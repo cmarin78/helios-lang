@@ -1,22 +1,19 @@
 <p align="center">
-  <img src="assets/banner.jpg" alt="Helios Lang — Science, Engineering, Security & Simulation" width="100%">
-</p>
-
-<h1 align="center">Helios Lang</h1>
-
-<p align="center">
-  <strong>Deterministic, statically typed systems &amp; simulation language with zero-cost SI units and kernel-enforced effects.</strong>
+  <img src="assets/helios-hero.png" alt="Helios Lang — Safe, Deterministic Systems Language · SI Units &amp; seccomp-BPF" width="100%">
 </p>
 
 <p align="center">
   <a href="https://github.com/cmarin78/helios-lang/releases/tag/v4.13.1"><img src="https://img.shields.io/badge/release-v4.13.1-0f172a?style=flat-square" alt="v4.13.1"></a>
+  <img src="https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-334155?style=flat-square" alt="MIT / Apache-2.0">
   <img src="https://img.shields.io/badge/C_deps-0-16a34a?style=flat-square" alt="0 C deps">
   <img src="https://img.shields.io/badge/tests-9%2C195-2563eb?style=flat-square" alt="9,195 tests">
   <img src="https://img.shields.io/badge/parity-652_cases_(17%2F17)-7c3aed?style=flat-square" alt="652 parity cases">
-  <img src="https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-334155?style=flat-square" alt="MIT / Apache-2.0">
+  <img src="https://img.shields.io/badge/Rust-1.98%2B-ea580c?style=flat-square" alt="Rust 1.98+">
+  <img src="https://img.shields.io/badge/platform-Linux_(seccomp--BPF)-475569?style=flat-square" alt="Linux seccomp-BPF">
 </p>
 
 <p align="center">
+  <a href="#quick-start-v4131-linux-x86_64">Quick Start</a> ·
   <a href="docs/getting-started.md">Getting Started</a> ·
   <a href="ARCHITECTURE.md">Architecture</a> ·
   <a href="docs/benchmarks.md">Benchmarks</a> ·
@@ -24,6 +21,98 @@
   <a href="examples/">Examples</a> ·
   <a href="https://github.com/cmarin78/helios-lang/releases/tag/v4.13.1">Download v4.13.1</a>
 </p>
+
+---
+
+## Key Features
+
+<table>
+<tr>
+<td width="33%" valign="top">
+
+**SI Units in Types**
+Physical dimensions (`meter`, `second`, `kilowatt`, `watt`) are verified at compile time (`DIM001`) and erased to raw `f64` at runtime.
+
+</td>
+<td width="33%" valign="top">
+
+**Sandboxed by Default**
+A bidirectional 7-effect law (`cloud`, `fs`, `net`, `time`, `sys`, `io`, `rand`) compiles directly into Linux `seccomp-BPF` kernel filters.
+
+</td>
+<td width="33%" valign="top">
+
+**Zero-Overhead &amp; Deterministic**
+One canonical MIR lowers to interpreter, Cranelift JIT, native AOT, WASM, ARM, and RISC-V with byte-identical parity (`652/652`) and `0` C dependencies.
+
+</td>
+</tr>
+</table>
+
+---
+
+## Code Example &amp; Terminal Preview
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+```rust
+// examples/04_si_units.hl
+fn main() {
+    let power_ratio = 5.0kilowatt / 500.0watt;
+    let inferred: Real = 5.0kilowatt / 500.0watt;
+    let speed = 120.0meter / 4.0second;
+
+    print(power_ratio);
+    print(inferred);
+    print(speed);
+}
+
+// examples/02_sandbox_eperm.hl
+fn main() with sys {
+    // `fs` omitted -> kernel denies statx with EPERM
+    match std::process::run_input("cat", "hello\n") {
+        case Ok(out): print(out);
+        case Error(reason): print(reason);
+    }
+}
+```
+
+</td>
+<td width="50%" valign="middle" align="center">
+  <img src="assets/terminal-preview.svg" alt="Helios CLI Terminal Preview" width="100%">
+</td>
+</tr>
+</table>
+
+> *(Code blocks use `rust` syntax highlighting on GitHub since GitHub Linguist does not yet ship a native `.hl` grammar.)*
+
+---
+
+## Architecture Flow
+
+```mermaid
+flowchart LR
+    A["Source (.hl)"] --> B["Lexer / Parser"]
+    B --> C["Type Checker<br/>(SI Dimensions &amp; 7 Effects)"]
+    C --> D["Canonical MIR"]
+    D --> E["Interpreter / Cranelift JIT /<br/>Native AOT / WASM"]
+    E --> F["Native Binary +<br/>seccomp-BPF Sandbox"]
+```
+
+---
+
+## Quick Start (`v4.13.1`, Linux `x86_64`)
+
+```bash
+curl -fsSLO https://github.com/cmarin78/helios-lang/releases/download/v4.13.1/helios-v4.13.1-linux-x86_64.tar.gz \
+  && mkdir -p "$HOME/.helios" && tar -xzf helios-v4.13.1-linux-x86_64.tar.gz -C "$HOME/.helios"
+export PATH="$HOME/.helios/bin:$PATH"
+helios --agent && helios run examples/01_hello.hl
+```
+
+Verify checksum with `SHA256SUMS.txt` from the [v4.13.1 Release](https://github.com/cmarin78/helios-lang/releases/tag/v4.13.1). Full guide in [`docs/getting-started.md`](docs/getting-started.md).
 
 ---
 
@@ -43,27 +132,6 @@ It was built to solve four practical gaps that show up when you combine legacy e
 > **What it is *not*:** Helios Lang does not try to replace firewalls, cloud IAM, SIEMs, or PyTorch/CUDA training stacks. It is the **small, deterministic, kernel-confined language and runtime** you put *inside* hosts and containers so untrusted or autonomous logic cannot exceed the capabilities it declared.
 
 ---
-
-## The "Aha!" Moment in 10 Lines
-
-Permissions don't live in a prompt or a YAML file — **they live in the compiler and the kernel**, right alongside compile-time SI physics:
-
-```rust
-// Zero-cost SI units: mismatches fail at compile time (DIM001).
-let power_ratio = 5.0kilowatt / 500.0watt;   // -> 10
-let speed = 120.0meter / 4.0second;          // -> 30 meter/second
-
-// Declaring `sys` without `fs` compiles to Linux seccomp-BPF:
-// the kernel denies newfstatat/statx with real EPERM.
-fn main() with sys {
-    match std::process::run_input("cat", "hello\n") {
-        case Ok(out): print(out);
-        case Error(reason): print(reason);
-    }
-}
-```
-
-> *(Code blocks use `rust` syntax highlighting on GitHub since GitHub Linguist does not yet ship a native `.hl` grammar.)*
 
 ### More Syntax Highlights (All Verified with `v4.13.1`)
 
@@ -122,19 +190,6 @@ let digest = std::crypto::blake3("helios-lang-v4.13.1");
 | **Execution model** | Interpreted | JIT (warmup) | Native AOT | **Dual: Cranelift JIT + Native AOT** |
 | **Memory management** | GC | GC | Borrow checker | **Region-based arena allocation** |
 | **External C dependencies** | Heavy | Heavy | Ecosystem-dependent | **`0` (pure Rust + `regex`/`fast-float`/`libc`)** |
-
----
-
-## Try It in 3 Commands (`v4.13.1`, Linux `x86_64`)
-
-```bash
-curl -fsSLO https://github.com/cmarin78/helios-lang/releases/download/v4.13.1/helios-v4.13.1-linux-x86_64.tar.gz \
-  && mkdir -p "$HOME/.helios" && tar -xzf helios-v4.13.1-linux-x86_64.tar.gz -C "$HOME/.helios"
-export PATH="$HOME/.helios/bin:$PATH"
-helios --agent && helios run examples/01_hello.hl
-```
-
-Verify checksum with `SHA256SUMS.txt` from the [v4.13.1 Release](https://github.com/cmarin78/helios-lang/releases/tag/v4.13.1). Full guide in [`docs/getting-started.md`](docs/getting-started.md).
 
 ---
 
