@@ -20,6 +20,7 @@
   <a href="docs/honest-limits.md">Honest Limits</a> ·
   <a href="examples/">Examples</a> ·
   <a href="https://github.com/cmarin78/helios-flight-twin">FlightTwin Showcase</a> ·
+  <a href="https://github.com/cmarin78/helios-edge-gate">EdgeGate Showcase</a> ·
   <a href="https://github.com/cmarin78/helios-lang/releases/tag/v4.13.1">Download v4.13.1</a>
 </p>
 
