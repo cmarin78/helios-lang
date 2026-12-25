@@ -81,7 +81,7 @@ fn main() with sys {
 
 </td>
 <td width="50%" valign="middle" align="center">
-  <img src="assets/terminal-preview.svg" alt="Helios CLI Terminal Preview" width="100%">
+  <img src="assets/helios-demo.gif" alt="Helios CLI Live Demo — SI Units, seccomp-BPF, and 4.5 MB Parquet Streaming" width="100%">
 </td>
 </tr>
 </table>
