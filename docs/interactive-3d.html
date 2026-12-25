@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helios Lang — Interactive 3D Visualization</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0d1117;
+    color: #e6edf3;
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    background: #161b22;
+    border-bottom: 1px solid #30363d;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand { font-weight: 700; font-size: 16px; color: #fbbf24; }
+  .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  button {
+    background: #21262d;
+    color: #e6edf3;
+    border: 1px solid #30363d;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+  }
+  button.active { border-color: #38bdf8; color: #38bdf8; background: #1c2d3d; }
+  .hint { font-size: 12px; color: #8b949e; }
+  canvas { flex: 1; width: 100%; height: 100%; cursor: grab; display: block; }
+  canvas:active { cursor: grabbing; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">HELIOS · Interactive 3D Viewer</div>
+  <div class="controls">
+    <button id="btn-wave" class="active" onclick="setMode('wave')">3D Damped Surface</button>
+    <button id="btn-lorenz" onclick="setMode('lorenz')">Lorenz Attractor</button>
+    <button id="btn-auto" class="active" onclick="toggleAuto()">Auto-Rotate: ON</button>
+    <span class="hint">Drag to rotate · Scroll to zoom</span>
+  </div>
+</header>
+<canvas id="c"></canvas>
+<script>
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+let mode = 'wave', autoRotate = true, yaw = 0.6, pitch = 0.55, zoom = 1.0;
+let dragging = false, lx = 0, ly = 0;
+
+function resize() {
+  canvas.width = canvas.clientWidth * devicePixelRatio;
+  canvas.height = canvas.clientHeight * devicePixelRatio;
+}
+window.addEventListener('resize', resize);
+resize();
+
+canvas.addEventListener('pointerdown', e => { dragging = true; lx = e.clientX; ly = e.clientY; });
+window.addEventListener('pointerup', () => dragging = false);
+window.addEventListener('pointermove', e => {
+  if (!dragging) return;
+  yaw += (e.clientX - lx) * 0.008;
+  pitch = Math.max(-1.4, Math.min(1.4, pitch + (e.clientY - ly) * 0.008));
+  lx = e.clientX; ly = e.clientY;
+});
+canvas.addEventListener('wheel', e => {
+  e.preventDefault();
+  zoom = Math.max(0.4, Math.min(2.5, zoom - e.deltaY * 0.001));
+}, { passive: false });
+
+function setMode(m) {
+  mode = m;
+  document.getElementById('btn-wave').classList.toggle('active', m === 'wave');
+  document.getElementById('btn-lorenz').classList.toggle('active', m === 'lorenz');
+}
+function toggleAuto() {
+  autoRotate = !autoRotate;
+  const b = document.getElementById('btn-auto');
+  b.textContent = 'Auto-Rotate: ' + (autoRotate ? 'ON' : 'OFF');
+  b.classList.toggle('active', autoRotate);
+}
+
+// Precompute Lorenz attractor
+const lorenzPts = [];
+{
+  let x = 0.1, y = 0, z = 0, dt = 0.008;
+  for (let i = 0; i < 2400; i++) {
+    const dx = 10 * (y - x), dy = x * (28 - z) - y, dz = x * y - (8 / 3) * z;
+    x += dx * dt; y += dy * dt; z += dz * dt;
+    if (i > 40) lorenzPts.push([x * 0.13, y * 0.13, (z - 25) * 0.13]);
+  }
+}
+
+function project(x, y, z) {
+  const cy = Math.cos(yaw), sy = Math.sin(yaw);
+  const cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const xr = x * cy - y * sy, yr = x * sy + y * cy;
+  const y2 = yr * cp - z * sp, z2 = yr * sp + z * cp;
+  const s = (Math.min(canvas.width, canvas.height) * 0.55 * zoom) / (9.5 + y2);
+  return [canvas.width / 2 + xr * s, canvas.height / 2 - z2 * s, y2, z];
+}
+
+function zColor(z) {
+  const t = Math.max(0, Math.min(1, (z + 1.2) / 2.8));
+  const r = Math.round(56 + (251 - 56) * t);
+  const g = Math.round(189 + (191 - 189) * t);
+  const b = Math.round(248 + (36 - 248) * t);
+  return `rgb(${r},${g},${b})`;
+}
+
+function loop() {
+  if (autoRotate && !dragging) yaw += 0.006;
+  ctx.fillStyle = '#0d1117';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  if (mode === 'wave') {
+    const N = 28, grid = [];
+    for (let j = 0; j < N; j++) {
+      grid[j] = [];
+      const y = -4.2 + 8.4 * j / (N - 1);
+      for (let i = 0; i < N; i++) {
+        const x = -4.2 + 8.4 * i / (N - 1);
+        const r = Math.hypot(x, y);
+        const z = 1.6 * Math.cos(2 * r) * Math.exp(-0.22 * r);
+        grid[j][i] = project(x, y, z);
+      }
+    }
+    const segs = [];
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      const p1 = grid[j][i];
+      if (i + 1 < N) { const p2 = grid[j][i + 1]; segs.push([(p1[2] + p2[2]) / 2, p1, p2]); }
+      if (j + 1 < N) { const p2 = grid[j + 1][i]; segs.push([(p1[2] + p2[2]) / 2, p1, p2]); }
+    }
+    segs.sort((a, b) => b[0] - a[0]);
+    ctx.lineWidth = Math.max(1, devicePixelRatio);
+    for (const [, p1, p2] of segs) {
+      ctx.strokeStyle = zColor((p1[3] + p2[3]) / 2);
+      ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.stroke();
+    }
+  } else {
+    ctx.lineWidth = 1.5 * devicePixelRatio;
+    for (let i = 1; i < lorenzPts.length; i++) {
+      const p1 = project(...lorenzPts[i - 1]), p2 = project(...lorenzPts[i]);
+      ctx.strokeStyle = zColor(lorenzPts[i][2]);
+      ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.stroke();
+    }
+  }
+  requestAnimationFrame(loop);
+}
+loop();
+</script>
+</body>
+</html>

@@ -51,6 +51,14 @@ One canonical MIR lowers to interpreter, Cranelift JIT, native AOT, WASM, ARM, a
 
 ---
 
+## Live CLI Demo (12s)
+
+<p align="center">
+  <img src="assets/helios-demo.gif" alt="Helios CLI Live Demo — SI Units, seccomp-BPF, and 4.5 MB Parquet Streaming" width="100%">
+</p>
+
+---
+
 ## Code Example &amp; Terminal Preview
 
 <table>
@@ -81,7 +89,7 @@ fn main() with sys {
 
 </td>
 <td width="50%" valign="middle" align="center">
-  <img src="assets/helios-demo.gif" alt="Helios CLI Live Demo — SI Units, seccomp-BPF, and 4.5 MB Parquet Streaming" width="100%">
+  <img src="assets/terminal-preview.svg" alt="Helios CLI Terminal Preview" width="100%">
 </td>
 </tr>
 </table>
@@ -264,6 +272,16 @@ Generated directly by Helios Lang with zero external libraries — decimated lin
 <td width="50%"><img src="assets/kalman_ellipse.svg" alt="Helios Lang Native SVG — Kalman Covariance Ellipses" width="100%"></td>
 </tr>
 </table>
+
+### 3D Surface Projection &amp; Interactive Viewer
+
+<p align="center">
+  <img src="assets/helios-3d-surface.gif" alt="Helios 3D Damped Surface Projection" width="85%">
+</p>
+
+<p align="center">
+  <em>GitHub READMEs strip interactive JS/WebGL — open <a href="docs/interactive-3d.html"><code>docs/interactive-3d.html</code></a> (or enable GitHub Pages on <code>/docs</code>) to drag-rotate the 3D surface and Lorenz attractor live.</em>
+</p>
 
 ---
 
