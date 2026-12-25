@@ -138,6 +138,19 @@ Verify checksum with `SHA256SUMS.txt` from the [v4.13.1 Release](https://github.
 
 ---
 
+## Built-In Agentic &amp; AI Capabilities (Model-Agnostic)
+
+Helios Lang does **not** bake a proprietary LLM into the core runtime. Instead, it ships the **governed runtime primitives** you need to run agents, tools, and MCP servers safely — without Python frameworks or external containers:
+
+| Module / Command | Built-in capability (`v4.13.1`) |
+|---|---|
+| **`std::agent`** | Fail-closed agent loop in the runtime: **hard token/step budgets** enforced before each call, in-process **guardrails** (prompt-injection screening + secret redaction), **nano-jail** capability gating (`std::sandbox`), bounded audit trails (`1,024` events / `1,024` spans), deterministic checkpoints (`256`), and MCP client (`agent_mcp_discover`, `agent_mcp_call`). |
+| **`std::mcp`** | JSON-RPC 2.0 **Model Context Protocol** server over stdio — gated on both sides by the tenant's per-invocation nano-jail, input/output guardrails, and audit logging (refusals included). |
+| **`helios --agent` / `helios learn`** | Offline machine contract (`helios.learn.v1`) embedded in the binary: 10-line bootstrap hook, one-page summary (`--summary`), and canonical JSON bundle (`--emit` / `--verify`) so coding agents learn the language without internet access. |
+| **`std::ml` / `std::tensor` + `std::gpu`** | Pure-Rust ML and tensor primitives, plus dynamic Vulkan compute (`elementwise` &amp; tiled `matmul` `f32` on NVIDIA and AMD). *(Honest limit: not a PyTorch/CUDA training replacement.)* |
+
+---
+
 ## Security by Construction (7-Effect Law → `seccomp-BPF`)
 
 <p align="center">
