@@ -280,7 +280,7 @@ Generated directly by Helios Lang with zero external libraries — decimated lin
 </p>
 
 <p align="center">
-  <em>GitHub READMEs strip interactive JS/WebGL — open <a href="docs/interactive-3d.html"><code>docs/interactive-3d.html</code></a> (or enable GitHub Pages on <code>/docs</code>) to drag-rotate the 3D surface and Lorenz attractor live.</em>
+  <em><a href="https://cmarin78.github.io/helios-lang/interactive-3d.html">Open Live Interactive 3D Viewer (drag to rotate · scroll to zoom)</a> — hosted via GitHub Pages since GitHub READMEs strip interactive JS/WebGL.</em>
 </p>
 
 ---
