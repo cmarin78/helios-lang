@@ -1,0 +1,20 @@
+{
+  "id": "helios-icons",
+  "label": "Helios",
+  "iconDefinitions": {
+    "helios-file": {
+      "iconPath": "./helios-file.svg"
+    },
+    "helios-notebook": {
+      "iconPath": "./helios-notebook.svg"
+    }
+  },
+  "fileExtensions": {
+    "hl": "helios-file",
+    "hlnb": "helios-notebook"
+  },
+  "languageIds": {
+    "helios": "helios-file",
+    "helios-notebook": "helios-notebook"
+  }
+}

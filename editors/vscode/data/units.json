@@ -1,0 +1,1360 @@
+{
+ "source": "compiler/helios-mir/src/units.rs",
+ "unitCount": 114,
+ "units": [
+  {
+   "name": "GiB",
+   "kind": "base",
+   "symbol": "B",
+   "dimension": "data",
+   "exponents": {
+    "Data": 1
+   },
+   "formula": "B",
+   "affine": false
+  },
+  {
+   "name": "KiB",
+   "kind": "base",
+   "symbol": "B",
+   "dimension": "data",
+   "exponents": {
+    "Data": 1
+   },
+   "formula": "B",
+   "affine": false
+  },
+  {
+   "name": "MiB",
+   "kind": "base",
+   "symbol": "B",
+   "dimension": "data",
+   "exponents": {
+    "Data": 1
+   },
+   "formula": "B",
+   "affine": false
+  },
+  {
+   "name": "TiB",
+   "kind": "base",
+   "symbol": "B",
+   "dimension": "data",
+   "exponents": {
+    "Data": 1
+   },
+   "formula": "B",
+   "affine": false
+  },
+  {
+   "name": "ampere",
+   "kind": "base",
+   "symbol": "A",
+   "dimension": "current",
+   "exponents": {
+    "Current": 1
+   },
+   "formula": "A",
+   "affine": false
+  },
+  {
+   "name": "arcmin",
+   "kind": "base",
+   "symbol": "rad",
+   "dimension": "angle",
+   "exponents": {
+    "Angle": 1
+   },
+   "formula": "rad",
+   "affine": false
+  },
+  {
+   "name": "arcminute",
+   "kind": "base",
+   "symbol": "rad",
+   "dimension": "angle",
+   "exponents": {
+    "Angle": 1
+   },
+   "formula": "rad",
+   "affine": false
+  },
+  {
+   "name": "arcsec",
+   "kind": "base",
+   "symbol": "rad",
+   "dimension": "angle",
+   "exponents": {
+    "Angle": 1
+   },
+   "formula": "rad",
+   "affine": false
+  },
+  {
+   "name": "arcsecond",
+   "kind": "base",
+   "symbol": "rad",
+   "dimension": "angle",
+   "exponents": {
+    "Angle": 1
+   },
+   "formula": "rad",
+   "affine": false
+  },
+  {
+   "name": "bar",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "mass, length, time",
+   "exponents": {
+    "Mass": 1,
+    "Length": -1,
+    "Time": -2
+   },
+   "formula": "kg / m / s^2",
+   "affine": false
+  },
+  {
+   "name": "byte",
+   "kind": "base",
+   "symbol": "B",
+   "dimension": "data",
+   "exponents": {
+    "Data": 1
+   },
+   "formula": "B",
+   "affine": false
+  },
+  {
+   "name": "candela",
+   "kind": "base",
+   "symbol": "cd",
+   "dimension": "luminous intensity",
+   "exponents": {
+    "LuminousIntensity": 1
+   },
+   "formula": "cd",
+   "affine": false
+  },
+  {
+   "name": "celsius",
+   "kind": "base",
+   "symbol": "K",
+   "dimension": "temperature",
+   "exponents": {
+    "Temperature": 1
+   },
+   "formula": "K",
+   "affine": true
+  },
+  {
+   "name": "cent",
+   "kind": "base",
+   "symbol": "$",
+   "dimension": "currency",
+   "exponents": {
+    "Currency": 1
+   },
+   "formula": "$",
+   "affine": false
+  },
+  {
+   "name": "centimeter",
+   "kind": "base",
+   "symbol": "m",
+   "dimension": "length",
+   "exponents": {
+    "Length": 1
+   },
+   "formula": "m",
+   "affine": false
+  },
+  {
+   "name": "core",
+   "kind": "base",
+   "symbol": "core",
+   "dimension": "compute",
+   "exponents": {
+    "Compute": 1
+   },
+   "formula": "core",
+   "affine": false
+  },
+  {
+   "name": "coulomb",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "time, current",
+   "exponents": {
+    "Current": 1,
+    "Time": 1
+   },
+   "formula": "s * A",
+   "affine": false
+  },
+  {
+   "name": "decagram",
+   "kind": "base",
+   "symbol": "kg",
+   "dimension": "mass",
+   "exponents": {
+    "Mass": 1
+   },
+   "formula": "kg",
+   "affine": false
+  },
+  {
+   "name": "decameter",
+   "kind": "base",
+   "symbol": "m",
+   "dimension": "length",
+   "exponents": {
+    "Length": 1
+   },
+   "formula": "m",
+   "affine": false
+  },
+  {
+   "name": "decimeter",
+   "kind": "base",
+   "symbol": "m",
+   "dimension": "length",
+   "exponents": {
+    "Length": 1
+   },
+   "formula": "m",
+   "affine": false
+  },
+  {
+   "name": "deg",
+   "kind": "base",
+   "symbol": "rad",
+   "dimension": "angle",
+   "exponents": {
+    "Angle": 1
+   },
+   "formula": "rad",
+   "affine": false
+  },
+  {
+   "name": "degree",
+   "kind": "base",
+   "symbol": "rad",
+   "dimension": "angle",
+   "exponents": {
+    "Angle": 1
+   },
+   "formula": "rad",
+   "affine": false
+  },
+  {
+   "name": "dollar",
+   "kind": "base",
+   "symbol": "$",
+   "dimension": "currency",
+   "exponents": {
+    "Currency": 1
+   },
+   "formula": "$",
+   "affine": false
+  },
+  {
+   "name": "fahrenheit",
+   "kind": "base",
+   "symbol": "K",
+   "dimension": "temperature",
+   "exponents": {
+    "Temperature": 1
+   },
+   "formula": "K",
+   "affine": true
+  },
+  {
+   "name": "farad",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "mass, length, time, current",
+   "exponents": {
+    "Mass": -1,
+    "Length": -2,
+    "Time": 4,
+    "Current": 2
+   },
+   "formula": "s^4 * A^2 / kg / m^2",
+   "affine": false
+  },
+  {
+   "name": "foot",
+   "kind": "base",
+   "symbol": "m",
+   "dimension": "length",
+   "exponents": {
+    "Length": 1
+   },
+   "formula": "m",
+   "affine": false
+  },
+  {
+   "name": "gauss",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "mass, time, current",
+   "exponents": {
+    "Mass": 1,
+    "Time": -2,
+    "Current": -1
+   },
+   "formula": "kg / s^2 / A",
+   "affine": false
+  },
+  {
+   "name": "gibibyte",
+   "kind": "base",
+   "symbol": "B",
+   "dimension": "data",
+   "exponents": {
+    "Data": 1
+   },
+   "formula": "B",
+   "affine": false
+  },
+  {
+   "name": "gigahertz",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "time",
+   "exponents": {
+    "Time": -1
+   },
+   "formula": "1 / s",
+   "affine": false
+  },
+  {
+   "name": "gigaohm",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "mass, length, time, current",
+   "exponents": {
+    "Mass": 1,
+    "Length": 2,
+    "Time": -3,
+    "Current": -2
+   },
+   "formula": "kg * m^2 / s^3 / A^2",
+   "affine": false
+  },
+  {
+   "name": "gigawatt",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "mass, length, time",
+   "exponents": {
+    "Mass": 1,
+    "Length": 2,
+    "Time": -3
+   },
+   "formula": "kg * m^2 / s^3",
+   "affine": false
+  },
+  {
+   "name": "gram",
+   "kind": "base",
+   "symbol": "kg",
+   "dimension": "mass",
+   "exponents": {
+    "Mass": 1
+   },
+   "formula": "kg",
+   "affine": false
+  },
+  {
+   "name": "hectogram",
+   "kind": "base",
+   "symbol": "kg",
+   "dimension": "mass",
+   "exponents": {
+    "Mass": 1
+   },
+   "formula": "kg",
+   "affine": false
+  },
+  {
+   "name": "hectometer",
+   "kind": "base",
+   "symbol": "m",
+   "dimension": "length",
+   "exponents": {
+    "Length": 1
+   },
+   "formula": "m",
+   "affine": false
+  },
+  {
+   "name": "henry",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "mass, length, time, current",
+   "exponents": {
+    "Mass": 1,
+    "Length": 2,
+    "Time": -2,
+    "Current": -2
+   },
+   "formula": "kg * m^2 / s^2 / A^2",
+   "affine": false
+  },
+  {
+   "name": "hertz",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "time",
+   "exponents": {
+    "Time": -1
+   },
+   "formula": "1 / s",
+   "affine": false
+  },
+  {
+   "name": "hour",
+   "kind": "base",
+   "symbol": "s",
+   "dimension": "time",
+   "exponents": {
+    "Time": 1
+   },
+   "formula": "s",
+   "affine": false
+  },
+  {
+   "name": "inch",
+   "kind": "base",
+   "symbol": "m",
+   "dimension": "length",
+   "exponents": {
+    "Length": 1
+   },
+   "formula": "m",
+   "affine": false
+  },
+  {
+   "name": "joule",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "mass, length, time",
+   "exponents": {
+    "Mass": 1,
+    "Length": 2,
+    "Time": -2
+   },
+   "formula": "kg * m^2 / s^2",
+   "affine": false
+  },
+  {
+   "name": "kelvin",
+   "kind": "base",
+   "symbol": "K",
+   "dimension": "temperature",
+   "exponents": {
+    "Temperature": 1
+   },
+   "formula": "K",
+   "affine": false
+  },
+  {
+   "name": "kibibyte",
+   "kind": "base",
+   "symbol": "B",
+   "dimension": "data",
+   "exponents": {
+    "Data": 1
+   },
+   "formula": "B",
+   "affine": false
+  },
+  {
+   "name": "kilogram",
+   "kind": "base",
+   "symbol": "kg",
+   "dimension": "mass",
+   "exponents": {
+    "Mass": 1
+   },
+   "formula": "kg",
+   "affine": false
+  },
+  {
+   "name": "kilohertz",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "time",
+   "exponents": {
+    "Time": -1
+   },
+   "formula": "1 / s",
+   "affine": false
+  },
+  {
+   "name": "kilojoule",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "mass, length, time",
+   "exponents": {
+    "Mass": 1,
+    "Length": 2,
+    "Time": -2
+   },
+   "formula": "kg * m^2 / s^2",
+   "affine": false
+  },
+  {
+   "name": "kilometer",
+   "kind": "base",
+   "symbol": "m",
+   "dimension": "length",
+   "exponents": {
+    "Length": 1
+   },
+   "formula": "m",
+   "affine": false
+  },
+  {
+   "name": "kiloohm",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "mass, length, time, current",
+   "exponents": {
+    "Mass": 1,
+    "Length": 2,
+    "Time": -3,
+    "Current": -2
+   },
+   "formula": "kg * m^2 / s^3 / A^2",
+   "affine": false
+  },
+  {
+   "name": "kilopascal",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "mass, length, time",
+   "exponents": {
+    "Mass": 1,
+    "Length": -1,
+    "Time": -2
+   },
+   "formula": "kg / m / s^2",
+   "affine": false
+  },
+  {
+   "name": "kilowatt",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "mass, length, time",
+   "exponents": {
+    "Mass": 1,
+    "Length": 2,
+    "Time": -3
+   },
+   "formula": "kg * m^2 / s^3",
+   "affine": false
+  },
+  {
+   "name": "knot",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "length, time",
+   "exponents": {
+    "Length": 1,
+    "Time": -1
+   },
+   "formula": "m / s",
+   "affine": false
+  },
+  {
+   "name": "lb",
+   "kind": "base",
+   "symbol": "kg",
+   "dimension": "mass",
+   "exponents": {
+    "Mass": 1
+   },
+   "formula": "kg",
+   "affine": false
+  },
+  {
+   "name": "liter",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "length",
+   "exponents": {
+    "Length": 3
+   },
+   "formula": "m^3",
+   "affine": false
+  },
+  {
+   "name": "lumen",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "luminous intensity",
+   "exponents": {
+    "LuminousIntensity": 1
+   },
+   "formula": "cd",
+   "affine": false
+  },
+  {
+   "name": "lux",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "length, luminous intensity",
+   "exponents": {
+    "LuminousIntensity": 1,
+    "Length": -2
+   },
+   "formula": "cd / m^2",
+   "affine": false
+  },
+  {
+   "name": "mebibyte",
+   "kind": "base",
+   "symbol": "B",
+   "dimension": "data",
+   "exponents": {
+    "Data": 1
+   },
+   "formula": "B",
+   "affine": false
+  },
+  {
+   "name": "megagram",
+   "kind": "base",
+   "symbol": "kg",
+   "dimension": "mass",
+   "exponents": {
+    "Mass": 1
+   },
+   "formula": "kg",
+   "affine": false
+  },
+  {
+   "name": "megahertz",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "time",
+   "exponents": {
+    "Time": -1
+   },
+   "formula": "1 / s",
+   "affine": false
+  },
+  {
+   "name": "megajoule",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "mass, length, time",
+   "exponents": {
+    "Mass": 1,
+    "Length": 2,
+    "Time": -2
+   },
+   "formula": "kg * m^2 / s^2",
+   "affine": false
+  },
+  {
+   "name": "megaohm",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "mass, length, time, current",
+   "exponents": {
+    "Mass": 1,
+    "Length": 2,
+    "Time": -3,
+    "Current": -2
+   },
+   "formula": "kg * m^2 / s^3 / A^2",
+   "affine": false
+  },
+  {
+   "name": "megapascal",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "mass, length, time",
+   "exponents": {
+    "Mass": 1,
+    "Length": -1,
+    "Time": -2
+   },
+   "formula": "kg / m / s^2",
+   "affine": false
+  },
+  {
+   "name": "megawatt",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "mass, length, time",
+   "exponents": {
+    "Mass": 1,
+    "Length": 2,
+    "Time": -3
+   },
+   "formula": "kg * m^2 / s^3",
+   "affine": false
+  },
+  {
+   "name": "meter",
+   "kind": "base",
+   "symbol": "m",
+   "dimension": "length",
+   "exponents": {
+    "Length": 1
+   },
+   "formula": "m",
+   "affine": false
+  },
+  {
+   "name": "microcoulomb",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "time, current",
+   "exponents": {
+    "Current": 1,
+    "Time": 1
+   },
+   "formula": "s * A",
+   "affine": false
+  },
+  {
+   "name": "microfarad",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "mass, length, time, current",
+   "exponents": {
+    "Mass": -1,
+    "Length": -2,
+    "Time": 4,
+    "Current": 2
+   },
+   "formula": "s^4 * A^2 / kg / m^2",
+   "affine": false
+  },
+  {
+   "name": "microgram",
+   "kind": "base",
+   "symbol": "kg",
+   "dimension": "mass",
+   "exponents": {
+    "Mass": 1
+   },
+   "formula": "kg",
+   "affine": false
+  },
+  {
+   "name": "microhenry",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "mass, length, time, current",
+   "exponents": {
+    "Mass": 1,
+    "Length": 2,
+    "Time": -2,
+    "Current": -2
+   },
+   "formula": "kg * m^2 / s^2 / A^2",
+   "affine": false
+  },
+  {
+   "name": "micrometer",
+   "kind": "base",
+   "symbol": "m",
+   "dimension": "length",
+   "exponents": {
+    "Length": 1
+   },
+   "formula": "m",
+   "affine": false
+  },
+  {
+   "name": "microsecond",
+   "kind": "base",
+   "symbol": "s",
+   "dimension": "time",
+   "exponents": {
+    "Time": 1
+   },
+   "formula": "s",
+   "affine": false
+  },
+  {
+   "name": "microsiemens",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "mass, length, time, current",
+   "exponents": {
+    "Mass": -1,
+    "Length": -2,
+    "Time": 3,
+    "Current": 2
+   },
+   "formula": "s^3 * A^2 / kg / m^2",
+   "affine": false
+  },
+  {
+   "name": "microtesla",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "mass, time, current",
+   "exponents": {
+    "Mass": 1,
+    "Time": -2,
+    "Current": -1
+   },
+   "formula": "kg / s^2 / A",
+   "affine": false
+  },
+  {
+   "name": "mile",
+   "kind": "base",
+   "symbol": "m",
+   "dimension": "length",
+   "exponents": {
+    "Length": 1
+   },
+   "formula": "m",
+   "affine": false
+  },
+  {
+   "name": "millibar",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "mass, length, time",
+   "exponents": {
+    "Mass": 1,
+    "Length": -1,
+    "Time": -2
+   },
+   "formula": "kg / m / s^2",
+   "affine": false
+  },
+  {
+   "name": "millicore",
+   "kind": "base",
+   "symbol": "core",
+   "dimension": "compute",
+   "exponents": {
+    "Compute": 1
+   },
+   "formula": "core",
+   "affine": false
+  },
+  {
+   "name": "millicoulomb",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "time, current",
+   "exponents": {
+    "Current": 1,
+    "Time": 1
+   },
+   "formula": "s * A",
+   "affine": false
+  },
+  {
+   "name": "millifarad",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "mass, length, time, current",
+   "exponents": {
+    "Mass": -1,
+    "Length": -2,
+    "Time": 4,
+    "Current": 2
+   },
+   "formula": "s^4 * A^2 / kg / m^2",
+   "affine": false
+  },
+  {
+   "name": "milligram",
+   "kind": "base",
+   "symbol": "kg",
+   "dimension": "mass",
+   "exponents": {
+    "Mass": 1
+   },
+   "formula": "kg",
+   "affine": false
+  },
+  {
+   "name": "millihenry",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "mass, length, time, current",
+   "exponents": {
+    "Mass": 1,
+    "Length": 2,
+    "Time": -2,
+    "Current": -2
+   },
+   "formula": "kg * m^2 / s^2 / A^2",
+   "affine": false
+  },
+  {
+   "name": "millijoule",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "mass, length, time",
+   "exponents": {
+    "Mass": 1,
+    "Length": 2,
+    "Time": -2
+   },
+   "formula": "kg * m^2 / s^2",
+   "affine": false
+  },
+  {
+   "name": "millimeter",
+   "kind": "base",
+   "symbol": "m",
+   "dimension": "length",
+   "exponents": {
+    "Length": 1
+   },
+   "formula": "m",
+   "affine": false
+  },
+  {
+   "name": "milliohm",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "mass, length, time, current",
+   "exponents": {
+    "Mass": 1,
+    "Length": 2,
+    "Time": -3,
+    "Current": -2
+   },
+   "formula": "kg * m^2 / s^3 / A^2",
+   "affine": false
+  },
+  {
+   "name": "milliradian",
+   "kind": "base",
+   "symbol": "rad",
+   "dimension": "angle",
+   "exponents": {
+    "Angle": 1
+   },
+   "formula": "rad",
+   "affine": false
+  },
+  {
+   "name": "millisecond",
+   "kind": "base",
+   "symbol": "s",
+   "dimension": "time",
+   "exponents": {
+    "Time": 1
+   },
+   "formula": "s",
+   "affine": false
+  },
+  {
+   "name": "millisiemens",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "mass, length, time, current",
+   "exponents": {
+    "Mass": -1,
+    "Length": -2,
+    "Time": 3,
+    "Current": 2
+   },
+   "formula": "s^3 * A^2 / kg / m^2",
+   "affine": false
+  },
+  {
+   "name": "millitesla",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "mass, time, current",
+   "exponents": {
+    "Mass": 1,
+    "Time": -2,
+    "Current": -1
+   },
+   "formula": "kg / s^2 / A",
+   "affine": false
+  },
+  {
+   "name": "milliwatt",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "mass, length, time",
+   "exponents": {
+    "Mass": 1,
+    "Length": 2,
+    "Time": -3
+   },
+   "formula": "kg * m^2 / s^3",
+   "affine": false
+  },
+  {
+   "name": "minute",
+   "kind": "base",
+   "symbol": "s",
+   "dimension": "time",
+   "exponents": {
+    "Time": 1
+   },
+   "formula": "s",
+   "affine": false
+  },
+  {
+   "name": "mole",
+   "kind": "base",
+   "symbol": "mol",
+   "dimension": "amount",
+   "exponents": {
+    "Amount": 1
+   },
+   "formula": "mol",
+   "affine": false
+  },
+  {
+   "name": "mrad",
+   "kind": "base",
+   "symbol": "rad",
+   "dimension": "angle",
+   "exponents": {
+    "Angle": 1
+   },
+   "formula": "rad",
+   "affine": false
+  },
+  {
+   "name": "nanocoulomb",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "time, current",
+   "exponents": {
+    "Current": 1,
+    "Time": 1
+   },
+   "formula": "s * A",
+   "affine": false
+  },
+  {
+   "name": "nanofarad",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "mass, length, time, current",
+   "exponents": {
+    "Mass": -1,
+    "Length": -2,
+    "Time": 4,
+    "Current": 2
+   },
+   "formula": "s^4 * A^2 / kg / m^2",
+   "affine": false
+  },
+  {
+   "name": "nanohenry",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "mass, length, time, current",
+   "exponents": {
+    "Mass": 1,
+    "Length": 2,
+    "Time": -2,
+    "Current": -2
+   },
+   "formula": "kg * m^2 / s^2 / A^2",
+   "affine": false
+  },
+  {
+   "name": "nanometer",
+   "kind": "base",
+   "symbol": "m",
+   "dimension": "length",
+   "exponents": {
+    "Length": 1
+   },
+   "formula": "m",
+   "affine": false
+  },
+  {
+   "name": "nanosecond",
+   "kind": "base",
+   "symbol": "s",
+   "dimension": "time",
+   "exponents": {
+    "Time": 1
+   },
+   "formula": "s",
+   "affine": false
+  },
+  {
+   "name": "newton",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "mass, length, time",
+   "exponents": {
+    "Mass": 1,
+    "Length": 1,
+    "Time": -2
+   },
+   "formula": "kg * m / s^2",
+   "affine": false
+  },
+  {
+   "name": "ohm",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "mass, length, time, current",
+   "exponents": {
+    "Mass": 1,
+    "Length": 2,
+    "Time": -3,
+    "Current": -2
+   },
+   "formula": "kg * m^2 / s^3 / A^2",
+   "affine": false
+  },
+  {
+   "name": "ounce",
+   "kind": "base",
+   "symbol": "kg",
+   "dimension": "mass",
+   "exponents": {
+    "Mass": 1
+   },
+   "formula": "kg",
+   "affine": false
+  },
+  {
+   "name": "oz",
+   "kind": "base",
+   "symbol": "kg",
+   "dimension": "mass",
+   "exponents": {
+    "Mass": 1
+   },
+   "formula": "kg",
+   "affine": false
+  },
+  {
+   "name": "pascal",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "mass, length, time",
+   "exponents": {
+    "Mass": 1,
+    "Length": -1,
+    "Time": -2
+   },
+   "formula": "kg / m / s^2",
+   "affine": false
+  },
+  {
+   "name": "picofarad",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "mass, length, time, current",
+   "exponents": {
+    "Mass": -1,
+    "Length": -2,
+    "Time": 4,
+    "Current": 2
+   },
+   "formula": "s^4 * A^2 / kg / m^2",
+   "affine": false
+  },
+  {
+   "name": "pound",
+   "kind": "base",
+   "symbol": "kg",
+   "dimension": "mass",
+   "exponents": {
+    "Mass": 1
+   },
+   "formula": "kg",
+   "affine": false
+  },
+  {
+   "name": "psi",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "mass, length, time",
+   "exponents": {
+    "Mass": 1,
+    "Length": -1,
+    "Time": -2
+   },
+   "formula": "kg / m / s^2",
+   "affine": false
+  },
+  {
+   "name": "radian",
+   "kind": "base",
+   "symbol": "rad",
+   "dimension": "angle",
+   "exponents": {
+    "Angle": 1
+   },
+   "formula": "rad",
+   "affine": false
+  },
+  {
+   "name": "rev",
+   "kind": "base",
+   "symbol": "rad",
+   "dimension": "angle",
+   "exponents": {
+    "Angle": 1
+   },
+   "formula": "rad",
+   "affine": false
+  },
+  {
+   "name": "revolution",
+   "kind": "base",
+   "symbol": "rad",
+   "dimension": "angle",
+   "exponents": {
+    "Angle": 1
+   },
+   "formula": "rad",
+   "affine": false
+  },
+  {
+   "name": "second",
+   "kind": "base",
+   "symbol": "s",
+   "dimension": "time",
+   "exponents": {
+    "Time": 1
+   },
+   "formula": "s",
+   "affine": false
+  },
+  {
+   "name": "siemens",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "mass, length, time, current",
+   "exponents": {
+    "Mass": -1,
+    "Length": -2,
+    "Time": 3,
+    "Current": 2
+   },
+   "formula": "s^3 * A^2 / kg / m^2",
+   "affine": false
+  },
+  {
+   "name": "tebibyte",
+   "kind": "base",
+   "symbol": "B",
+   "dimension": "data",
+   "exponents": {
+    "Data": 1
+   },
+   "formula": "B",
+   "affine": false
+  },
+  {
+   "name": "terahertz",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "time",
+   "exponents": {
+    "Time": -1
+   },
+   "formula": "1 / s",
+   "affine": false
+  },
+  {
+   "name": "tesla",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "mass, time, current",
+   "exponents": {
+    "Mass": 1,
+    "Time": -2,
+    "Current": -1
+   },
+   "formula": "kg / s^2 / A",
+   "affine": false
+  },
+  {
+   "name": "ton",
+   "kind": "base",
+   "symbol": "kg",
+   "dimension": "mass",
+   "exponents": {
+    "Mass": 1
+   },
+   "formula": "kg",
+   "affine": false
+  },
+  {
+   "name": "tonne",
+   "kind": "base",
+   "symbol": "kg",
+   "dimension": "mass",
+   "exponents": {
+    "Mass": 1
+   },
+   "formula": "kg",
+   "affine": false
+  },
+  {
+   "name": "turn",
+   "kind": "base",
+   "symbol": "rad",
+   "dimension": "angle",
+   "exponents": {
+    "Angle": 1
+   },
+   "formula": "rad",
+   "affine": false
+  },
+  {
+   "name": "volt",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "mass, length, time, current",
+   "exponents": {
+    "Mass": 1,
+    "Length": 2,
+    "Time": -3,
+    "Current": -1
+   },
+   "formula": "kg * m^2 / s^3 / A",
+   "affine": false
+  },
+  {
+   "name": "watt",
+   "kind": "derived",
+   "symbol": "",
+   "dimension": "mass, length, time",
+   "exponents": {
+    "Mass": 1,
+    "Length": 2,
+    "Time": -3
+   },
+   "formula": "kg * m^2 / s^3",
+   "affine": false
+  },
+  {
+   "name": "yard",
+   "kind": "base",
+   "symbol": "m",
+   "dimension": "length",
+   "exponents": {
+    "Length": 1
+   },
+   "formula": "m",
+   "affine": false
+  }
+ ]
+}

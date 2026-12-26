@@ -1,0 +1,301 @@
+{
+  "Entry point with effects": {
+    "prefix": "fn main with",
+    "body": [
+      "fn main() with ${1|fs,net,time,cloud,sys,io,rand|} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "The entry point of a program, with the effects it performs."
+  },
+  "Dimensional binding": {
+    "prefix": "let distance",
+    "body": [
+      "let ${1:name}: Real<${2|meter,second,kilogram,newton,joule|}> = ${3:value};",
+      "$0"
+    ],
+    "description": "A binding that carries a physical unit."
+  },
+  "Velocity binding": {
+    "prefix": "let velocity",
+    "body": [
+      "let ${1:name}: Real<meter/second> = ${2:value};",
+      "$0"
+    ],
+    "description": "A binding that carries a velocity: a length over a time."
+  },
+  "Harmonic oscillator": {
+    "prefix": "std::sim::harmonic_oscillator",
+    "body": [
+      "std::sim::harmonic_oscillator(",
+      "\t${1:1.0}kilogram,",
+      "\t${2:4.0}newton / 1.0meter,",
+      "\t${3:0.0}kilogram / 1.0second,",
+      "\t${4:1.0}meter,",
+      "\t${5:0.0}meter / 1.0second,",
+      "\t${6:0.001}second,",
+      "\t${7:1000}",
+      ")"
+    ],
+    "description": "The trajectory of a harmonic oscillator, with the telemetry of its energy."
+  },
+  "Heat diffusion": {
+    "prefix": "std::pde::heat_1d",
+    "body": [
+      "std::pde::heat_1d(",
+      "\t${1:[0.0, 100.0, 0.0]},",
+      "\t${2:1.0},",
+      "\t${3:0.25},",
+      "\t${4:0.01},",
+      "\t${5:100},",
+      "\t${6:0.0},",
+      "\t${7:0.0}",
+      ")"
+    ],
+    "description": "The diffusion of the heat along a rod, with the boundary conditions of its two ends."
+  },
+  "State resource": {
+    "prefix": "std::state::file_resource",
+    "body": [
+      "std::state::file_resource(\"${1:/tmp/helios.txt}\", \"${2:content}\")"
+    ],
+    "description": "A file the declarative state wants at a path, with the content it wants there."
+  },
+  "State command": {
+    "prefix": "std::state::cmd_resource",
+    "body": [
+      "std::state::cmd_resource(\"${1:build}\", \"${2:make}\")"
+    ],
+    "description": "A command the declarative state wants to have run."
+  },
+  "Filter design": {
+    "prefix": "std::signal::butterworth_lowpass",
+    "body": [
+      "std::signal::butterworth_lowpass(${1:4}, ${2:100.0}, ${3:1000.0})"
+    ],
+    "description": "The design of a Butterworth lowpass filter: the order, the cutoff and the sampling frequency."
+  },
+  "Bode response": {
+    "prefix": "std::signal::freqz",
+    "body": [
+      "std::signal::freqz(${1:numerator}, ${2:denominator}, ${3:64})"
+    ],
+    "description": "The Bode data of a filter: the frequency, the magnitude in decibels and the phase."
+  },
+  "Chebyshev filter design": {
+    "prefix": "std::signal::chebyshev_lowpass",
+    "body": [
+      "std::signal::chebyshev_lowpass(${1:4}, ${2:1.0}, ${3:100.0}, ${4:1000.0})"
+    ],
+    "description": "The design of a Chebyshev lowpass filter: the order, the ripple in decibels, the cutoff and the sampling frequency."
+  },
+  "Spectrogram drawing": {
+    "prefix": "std::signal::to_svg_spectrogram",
+    "body": [
+      "std::signal::to_svg_spectrogram(${1:samples}, ${2:1024}, ${3:512}, ${4:44100.0}, \"${5:title}\")"
+    ],
+    "description": "The heatmap of the short-time Fourier transform: the samples, the window, the hop, the sampling frequency and the title."
+  },
+  "Audio player": {
+    "prefix": "std::audio::to_html_player",
+    "body": [
+      "std::audio::to_html_player(${1:samples}, ${2:44100}, \"${3:title}\")"
+    ],
+    "description": "The player of a notebook: the samples, the sample rate and the title."
+  },
+  "Keplerian elements": {
+    "prefix": "std::sim::orbital_elements",
+    "body": [
+      "std::sim::orbital_elements([${1:1.0}meter, 0.0meter, 0.0meter], [0.0meter / 1.0second, ${2:1.0}meter / 1.0second, 0.0meter / 1.0second], ${3:1.0})"
+    ],
+    "description": "The Keplerian elements of an orbit: the semi-major axis, the eccentricity, the specific energy and the angular momentum."
+  },
+  "Window function": {
+    "prefix": "std::dataframe::rolling_mean",
+    "body": [
+      "std::dataframe::rolling_mean(${1:frame}, \"${2:column}\", ${3:3}, \"${4:trend}\")"
+    ],
+    "description": "The moving average of a column, over the window that ends at every row."
+  },
+  "Parquet archive": {
+    "prefix": "std::dataframe::to_parquet",
+    "body": [
+      "std::dataframe::to_parquet(${1:frame})"
+    ],
+    "description": "The bytes of the standard Parquet file of the frame."
+  },
+  "Parquet stream": {
+    "prefix": "std::dataframe::parquet_scan_stream",
+    "body": [
+      "std::dataframe::parquet_scan_stream(\"${1:/tmp/data.parquet}\", ${2:1000}, ${3:chan})"
+    ],
+    "description": "The rows of a Parquet file, streamed into a channel, batch by batch."
+  },
+  "Parquet writer of a stream": {
+    "prefix": "std::dataframe::parquet_write_stream",
+    "body": [
+      "std::dataframe::parquet_write_stream(\"${1:/tmp/data.parquet}\", ${2:chan})"
+    ],
+    "description": "The rows of a channel, written in a Parquet file, one row group per batch."
+  },
+  "Batch filter": {
+    "prefix": "std::dataframe::batch_filter_range",
+    "body": [
+      "std::dataframe::batch_filter_range(${1:frame}, \"${2:column}\", ${3:0.0}, ${4:100.0})"
+    ],
+    "description": "The rows of a batch whose value of a column is in a range."
+  },
+  "Documentation lookup": {
+    "prefix": "std::system::doc_lookup",
+    "body": [
+      "std::system::doc_lookup(\"${1:query}\")"
+    ],
+    "description": "The rules of the standard library that hold the query: their path, their signature, their effect law and their summary."
+  },
+  "AdamW step": {
+    "prefix": "std::tensor::adamw_step",
+    "body": [
+      "std::tensor::adamw_step(${1:param}, ${2:grad}, ${3:m}, ${4:v}, ${5:0.001}, ${6:0.9}, ${7:0.999}, ${8:0.00000001}, ${9:0.01}, ${10:step})"
+    ],
+    "description": "One step of the AdamW optimizer: the decoupled weight decay, the parameter and the two moments."
+  },
+  "RMSprop step": {
+    "prefix": "std::tensor::rmsprop_step",
+    "body": [
+      "std::tensor::rmsprop_step(${1:param}, ${2:grad}, ${3:v}, ${4:0.001}, ${5:0.9}, ${6:0.00000001}, ${7:0.01})"
+    ],
+    "description": "One step of the RMSprop optimizer: the moving average of the squared gradients."
+  },
+  "Stable cross entropy": {
+    "prefix": "std::tensor::cross_entropy_with_logits",
+    "body": [
+      "std::tensor::cross_entropy_with_logits(${1:logits}, ${2:targets})"
+    ],
+    "description": "The cross entropy of the logits without the intermediate softmax: the log-sum-exp trick."
+  },
+  "Stable binary cross entropy": {
+    "prefix": "std::tensor::bce_with_logits",
+    "body": [
+      "std::tensor::bce_with_logits(${1:logits}, ${2:targets})"
+    ],
+    "description": "The binary cross entropy of the logits without the intermediate sigmoid."
+  },
+  "Cosine annealing": {
+    "prefix": "std::tensor::cosine_annealing_lr",
+    "body": [
+      "std::tensor::cosine_annealing_lr(${1:0.001}, ${2:0.00001}, ${3:step}, ${4:total_steps})"
+    ],
+    "description": "The learning rate of the cosine annealing."
+  },
+  "Linear warmup": {
+    "prefix": "std::tensor::warmup_linear_lr",
+    "body": [
+      "std::tensor::warmup_linear_lr(${1:0.0}, ${2:0.001}, ${3:step}, ${4:warmup_steps})"
+    ],
+    "description": "The learning rate of the linear warmup."
+  },
+  "Chart of a series": {
+    "prefix": "std::chart::to_svg_line",
+    "body": [
+      "std::chart::to_svg_line(${1:series}, \"${2:unit}\", \"${3:title}\")"
+    ],
+    "description": "The chart of a series, rendered in memory as an SVG."
+  },
+  "1D Convolution": {
+    "prefix": "std::tensor::conv1d",
+    "body": [
+      "std::tensor::conv1d(${1:input}, ${2:weight}, ${3:1}, ${4:0})"
+    ],
+    "description": "1D temporal/sequence convolution: input [B, C_in, L_in], kernel [C_out, C_in, K], stride, padding."
+  },
+  "Layer Normalization": {
+    "prefix": "std::tensor::layer_norm",
+    "body": [
+      "std::tensor::layer_norm(${1:input}, ${2:gamma}, ${3:beta}, ${4:0.00001})"
+    ],
+    "description": "Layer normalization across the trailing dimension: γ · (x - μ)/√(σ² + ε) + β."
+  },
+  "Scaled Dot-Product Attention": {
+    "prefix": "std::tensor::attention",
+    "body": [
+      "std::tensor::attention(${1:q}, ${2:k}, ${3:v}, \"${4:causal}\")"
+    ],
+    "description": "Scaled dot-product attention: softmax(Q Kᵀ / √D + M) V with causal or additive mask."
+  },
+  "Sinusoidal Position Encoding": {
+    "prefix": "std::tensor::sinusoidal_pos_encoding",
+    "body": [
+      "std::tensor::sinusoidal_pos_encoding(${1:seq_len}, ${2:d_model})"
+    ],
+    "description": "Canonical sinusoidal position embeddings matrix [seq_len, d_model]."
+  },
+  "Attention Heatmap SVG": {
+    "prefix": "std::tensor::attention_heatmap_svg",
+    "body": [
+      "std::tensor::attention_heatmap_svg(${1:matrix}, [${2:\"tokens\"}], \"${3:Attention Weights}\")"
+    ],
+    "description": "Theme-adaptive SVG rendering of attention weights with dark/light mode CSS, Viridis palette and tooltips."
+  },
+  "Interpolated string": {
+    "prefix": "interp",
+    "body": [
+      "$\"${1:text} {${2:expression}}$0\""
+    ],
+    "description": "An interpolated text literal: the braces hold an expression whose value is written into the text."
+  },
+  "Text concatenation": {
+    "prefix": "concat",
+    "body": [
+      "\"${1:left}\" + ${2:\"right\"}"
+    ],
+    "description": "The concatenation of two texts — and the text of the scalar that stands beside a text."
+  },
+  "Telemetry line": {
+    "prefix": "telemetry",
+    "body": [
+      "$\"${1:device} | ${2:level} | ${3:true}$0\""
+    ],
+    "description": "A line of telemetry: the device, its level and its state, written in one piece."
+  },
+  "SQL table with an index": {
+    "prefix": "sql_table",
+    "body": [
+      "std::sql::execute(${1:db}, \"CREATE TABLE ${2:table} (${3:id} INTEGER, ${4:name} TEXT)\", ${0:none})?;"
+    ],
+    "description": "The table of the embedded relational storage: the handle of the database, the name of the table and its columns."
+  },
+  "SQL index of a column": {
+    "prefix": "sql_index",
+    "body": [
+      "std::sql::execute(${1:db}, \"CREATE INDEX ${2:name} ON ${3:table} (${4:column})\", ${0:none})?;"
+    ],
+    "description": "The B-tree index of a column: the search of a row is a walk of the tree, and not a walk of the table."
+  },
+  "SQL join of two tables": {
+    "prefix": "sql_join",
+    "body": [
+      "std::sql::query(${1:db}, \"SELECT ${2:left}.${3:column}, ${4:right}.${5:column} FROM ${6:left} ${7:INNER} JOIN ${8:right} ON ${2:left}.${9:key} = ${4:right}.${10:key}\", ${0:none})?"
+    ],
+    "description": "The join of two tables: the inner join keeps the rows that have a match, and the left join keeps the rows that have none."
+  },
+  "Unit test": {
+    "prefix": "test_",
+    "body": [
+      "fn test_${1:name}() -> Boolean {",
+      "\t$0",
+      "\ttrue",
+      "}"
+    ],
+    "description": "A deterministic unit test executed by `helios test`."
+  },
+  "Property-based test": {
+    "prefix": "prop_",
+    "body": [
+      "fn prop_${1:name}(${2:x}: ${3|Integer,Real,Boolean,Text|}) -> Boolean {",
+      "\t$0",
+      "\ttrue",
+      "}"
+    ],
+    "description": "A deterministic property-based test (SplitMix64 + shrinking) executed by `helios test`."
+  }
+}

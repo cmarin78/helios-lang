@@ -1,0 +1,454 @@
+{
+  "name": "helios",
+  "displayName": "Helios Platform",
+  "description": "Safe, deterministic systems language: SI dimensional algebra, 7 algebraic effects, seccomp-BPF sandboxing, interactive notebooks (.hlnb), and native toolchain.",
+  "version": "4.13.1",
+  "publisher": "helios",
+  "icon": "icon.png",
+  "license": "MIT OR Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cmarin78/helios-lang.git",
+    "directory": "editors/vscode"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Notebooks",
+    "Data Science"
+  ],
+  "activationEvents": [
+    "onLanguage:helios",
+    "onNotebook:helios-notebook",
+    "onNotebookSerializer:helios-notebook",
+    "onDebugResolve:helios",
+    "onView:helios.chat"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "helios",
+        "aliases": [
+          "Helios",
+          "helios"
+        ],
+        "extensions": [
+          ".hl"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/helios-file.svg",
+          "dark": "./icons/helios-file.svg"
+        }
+      },
+      {
+        "id": "helios-notebook",
+        "aliases": [
+          "Helios Notebook",
+          "helios-notebook"
+        ],
+        "extensions": [
+          ".hlnb"
+        ],
+        "icon": {
+          "light": "./icons/helios-notebook.svg",
+          "dark": "./icons/helios-notebook.svg"
+        }
+      }
+    ],
+    "iconThemes": [
+      {
+        "id": "helios-icons",
+        "label": "Helios",
+        "path": "./icons/helios-icons.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "helios",
+        "scopeName": "source.helios",
+        "path": "./syntaxes/helios.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "helios",
+        "path": "./snippets/helios.json"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "helios",
+          "title": "Helios",
+          "icon": "icons/helios-activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "helios": [
+        {
+          "id": "helios.chat",
+          "name": "Helios Copilot",
+          "type": "webview"
+        }
+      ]
+    },
+    "notebooks": [
+      {
+        "type": "helios-notebook",
+        "displayName": "Helios Notebook",
+        "selector": [
+          {
+            "filenamePattern": "*.hlnb"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "debuggers": [
+      {
+        "type": "helios",
+        "label": "Helios Debugger",
+        "languages": [
+          "helios"
+        ],
+        "configurationAttributes": {
+          "launch": {
+            "required": [
+              "program"
+            ],
+            "properties": {
+              "program": {
+                "type": "string",
+                "description": "Absolute path to the Helios program (.hl)"
+              },
+              "stopOnEntry": {
+                "type": "boolean",
+                "default": false,
+                "description": "Stop at the first operation of the program"
+              },
+              "args": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "The arguments of the program"
+              }
+            }
+          }
+        },
+        "initialConfigurations": [
+          {
+            "type": "helios",
+            "request": "launch",
+            "name": "Debug the Helios program",
+            "program": "${file}",
+            "stopOnEntry": false
+          }
+        ],
+        "configurationSnippets": [
+          {
+            "label": "Helios: debug the program",
+            "description": "Run the program under the Helios debugger",
+            "body": {
+              "type": "helios",
+              "request": "launch",
+              "name": "Debug the Helios program",
+              "program": "^\"${file}\"",
+              "stopOnEntry": false
+            }
+          }
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "command": "helios.run",
+        "title": "Helios: Run File",
+        "shortTitle": "Run",
+        "category": "Helios",
+        "icon": "$(play)"
+      },
+      {
+        "command": "helios.runTerminal",
+        "title": "Helios: Run in Terminal",
+        "shortTitle": "Run in Terminal",
+        "category": "Helios",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "helios.check",
+        "title": "Helios: Check Syntax & Types",
+        "shortTitle": "Check",
+        "category": "Helios",
+        "icon": "$(check)"
+      },
+      {
+        "command": "helios.test",
+        "title": "Helios: Run Tests",
+        "shortTitle": "Test",
+        "category": "Helios",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "helios.plan",
+        "title": "Helios: Show MIR Plan",
+        "shortTitle": "Plan",
+        "category": "Helios",
+        "icon": "$(list-tree)"
+      },
+      {
+        "command": "helios.fmt",
+        "title": "Helios: Format File",
+        "shortTitle": "Format",
+        "category": "Helios",
+        "icon": "$(paintcan)"
+      },
+      {
+        "command": "helios.build",
+        "title": "Helios: Build Native Binary",
+        "shortTitle": "Build",
+        "category": "Helios",
+        "icon": "$(package)"
+      },
+      {
+        "command": "helios.notebook.runAll",
+        "title": "Helios: Run All Cells",
+        "shortTitle": "Run All",
+        "category": "Helios",
+        "icon": "$(run-all)"
+      },
+      {
+        "command": "helios.sendToTerminal",
+        "title": "Helios: Send to REPL",
+        "shortTitle": "Send to REPL",
+        "category": "Helios",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "helios.copyAiPrompt",
+        "title": "Helios: Copy AI Prompt & Knowledge Context",
+        "shortTitle": "Copy AI Context",
+        "category": "Helios",
+        "icon": "$(copy)"
+      },
+      {
+        "command": "helios.generateAiRules",
+        "title": "Helios: Generate AI Rules (.cursorrules / copilot-instructions)",
+        "shortTitle": "Generate AI Rules",
+        "category": "Helios",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "helios.reviewFile",
+        "title": "Helios: Review Active File",
+        "shortTitle": "Review File",
+        "category": "Helios",
+        "icon": "$(check-all)"
+      },
+      {
+        "command": "helios.auditWorkspace",
+        "title": "Helios: Audit Workspace Quality",
+        "shortTitle": "Audit Workspace",
+        "category": "Helios",
+        "icon": "$(search)"
+      },
+      {
+        "command": "helios.ai.toggle",
+        "title": "Helios: Toggle the AI Assistant (Helios-LLM)",
+        "shortTitle": "Toggle the AI Assistant",
+        "category": "Helios",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "helios.ai.startServer",
+        "title": "Helios: Start the Local Model Server",
+        "shortTitle": "Start the Local Model",
+        "category": "Helios",
+        "icon": "$(play-circle)"
+      },
+      {
+        "command": "helios.ai.stopServer",
+        "title": "Helios: Stop the Local Model Server",
+        "shortTitle": "Stop the Local Model",
+        "category": "Helios",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "helios.ai.explain",
+        "title": "Helios: Explain the Error with Helios-LLM",
+        "shortTitle": "Explain with Helios-LLM",
+        "category": "Helios",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "helios.ai.apply",
+        "title": "Helios: Apply the Suggestion of Helios-LLM",
+        "shortTitle": "Apply the Helios-LLM Suggestion",
+        "category": "Helios",
+        "icon": "$(sparkle)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "helios.sendToTerminal",
+        "key": "shift+enter",
+        "when": "editorTextFocus && editorLangId == 'helios' && !notebookEditorFocused"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "helios.run",
+          "when": "editorLangId == helios",
+          "group": "navigation@1"
+        },
+        {
+          "command": "helios.runTerminal",
+          "when": "editorLangId == helios",
+          "group": "navigation@2"
+        },
+        {
+          "command": "helios.check",
+          "when": "editorLangId == helios",
+          "group": "navigation@3"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "helios.run",
+          "when": "editorLangId == helios",
+          "group": "helios@1"
+        },
+        {
+          "command": "helios.runTerminal",
+          "when": "editorLangId == helios",
+          "group": "helios@2"
+        },
+        {
+          "command": "helios.check",
+          "when": "editorLangId == helios",
+          "group": "helios@3"
+        },
+        {
+          "command": "helios.test",
+          "when": "editorLangId == helios",
+          "group": "helios@4"
+        },
+        {
+          "command": "helios.plan",
+          "when": "editorLangId == helios",
+          "group": "helios@5"
+        },
+        {
+          "command": "helios.fmt",
+          "when": "editorLangId == helios",
+          "group": "helios@6"
+        },
+        {
+          "command": "helios.build",
+          "when": "editorLangId == helios",
+          "group": "helios@7"
+        },
+        {
+          "command": "helios.generateAiRules",
+          "when": "editorLangId == helios",
+          "group": "helios@9"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "helios.run",
+          "when": "resourceExtname == .hl",
+          "group": "helios@1"
+        },
+        {
+          "command": "helios.check",
+          "when": "resourceExtname == .hl",
+          "group": "helios@2"
+        },
+        {
+          "command": "helios.test",
+          "when": "resourceExtname == .hl",
+          "group": "helios@3"
+        },
+        {
+          "command": "helios.notebook.runAll",
+          "when": "resourceExtname == .hlnb",
+          "group": "helios@1"
+        },
+        {
+          "command": "helios.generateAiRules",
+          "group": "helios@9"
+        }
+      ],
+      "editor/title/context": [
+        {
+          "command": "helios.generateAiRules",
+          "group": "helios@1"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Helios",
+      "properties": {
+        "helios.lspPath": {
+          "type": "string",
+          "default": "helios-lsp",
+          "markdownDescription": "The path of the language server binary `helios-lsp`."
+        },
+        "helios.cliPath": {
+          "type": "string",
+          "default": "helios",
+          "markdownDescription": "The path of the Helios CLI binary `helios`."
+        },
+        "helios.reviewOnSave": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Review the file with `helios lint` when it is saved, and show the findings in the Problems panel."
+        },
+        "helios.ai.enabled": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "Turn the assistant of the platform on. **Off by default**: while it is off, the extension makes no request and spends no token. The switch is also in the status bar."
+        },
+        "helios.ai.endpoint": {
+          "type": "string",
+          "default": "http://127.0.0.1:8000/v1",
+          "markdownDescription": "The address of the OpenAI-compatible endpoint of the local model."
+        },
+        "helios.ai.inlineCompletion": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Offer the ghost text of the inline completion, from the local model."
+        },
+        "helios.ai.model": {
+          "type": "string",
+          "default": "helios_llm_v0.2",
+          "markdownDescription": "The model the assistant asks. The default is the local model of the platform."
+        },
+        "helios.ai.language": {
+          "type": "string",
+          "enum": ["es", "en"],
+          "default": "es",
+          "markdownDescription": "The response language of Helios Copilot: 'es' for Spanish or 'en' for English."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "package": "npx vsce package --baseImagesUrl https://raw.githubusercontent.com/cmarin78/helios-lang/main/editors/vscode --baseContentUrl https://github.com/cmarin78/helios-lang/blob/main/editors/vscode --out helios-$npm_package_version.vsix",
+    "test": "node --test tests/",
+    "vscode:prepublish": "npm install --omit=dev"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^11.0.0"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "3.2.2"
+  }
+}

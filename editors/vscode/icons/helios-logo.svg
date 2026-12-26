@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="Helios Platform">
+  <defs>
+    <linearGradient id="hl-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0f14"/>
+      <stop offset="100%" stop-color="#131922"/>
+    </linearGradient>
+    <linearGradient id="hl-gold" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#f6d07a"/>
+      <stop offset="50%" stop-color="#e6a94a"/>
+      <stop offset="100%" stop-color="#a86d24"/>
+    </linearGradient>
+    <radialGradient id="hl-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e6a94a" stop-opacity="0.28"/>
+      <stop offset="70%" stop-color="#e6a94a" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#e6a94a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Obsidian Rounded Squircle -->
+  <rect x="8" y="8" width="240" height="240" rx="54" fill="url(#hl-bg)" stroke="url(#hl-gold)" stroke-width="4"/>
+  <rect x="15" y="15" width="226" height="226" rx="47" fill="none" stroke="#f6d07a" stroke-opacity="0.18" stroke-width="1.5"/>
+  <circle cx="128" cy="128" r="92" fill="url(#hl-glow)"/>
+
+  <!-- Helios Golden Flame-Ray Sun Ring -->
+  <g transform="translate(128 128)" fill="url(#hl-gold)" stroke="#6f4311" stroke-width="1.2" stroke-linejoin="round">
+    <!-- 8 Primary Flame Rays -->
+    <path d="M 0 -86 C 9 -68 -5 -56 4 -42 L -6 -42 C -12 -56 2 -68 0 -86 Z"/>
+    <path d="M 0 86 C -9 68 5 56 -4 42 L 6 42 C 12 56 -2 68 0 86 Z"/>
+    <path d="M -86 0 C -68 -9 -56 5 -42 -4 L -42 6 C -56 12 -68 -2 -86 0 Z"/>
+    <path d="M 86 0 C 68 9 56 -5 42 4 L 42 -6 C 56 -12 68 2 86 0 Z"/>
+    <g transform="rotate(45)">
+      <path d="M 0 -82 C 8 -65 -5 -54 4 -42 L -6 -42 C -11 -54 2 -65 0 -82 Z"/>
+      <path d="M 0 82 C -8 65 5 54 -4 42 L 6 42 C 11 54 -2 65 0 82 Z"/>
+      <path d="M -82 0 C -65 -8 -54 5 -42 -4 L -42 6 C -54 11 -65 -2 -82 0 Z"/>
+      <path d="M 82 0 C 65 8 54 -5 42 4 L 42 -6 C 54 -11 65 2 82 0 Z"/>
+    </g>
+    <!-- 8 Secondary Flame Wisps -->
+    <g transform="rotate(22.5)">
+      <path d="M 0 -64 C 5 -52 -2 -46 3 -40 L -4 -40 C -7 -46 1 -52 0 -64 Z"/>
+      <path d="M 0 64 C -5 52 2 46 -3 40 L 4 40 C 7 46 -1 52 0 64 Z"/>
+      <path d="M -64 0 C -52 -5 -46 2 -40 -3 L -40 4 C -46 7 -52 -1 -64 0 Z"/>
+      <path d="M 64 0 C 52 5 46 -2 40 3 L 40 -4 C 46 -7 52 1 64 0 Z"/>
+    </g>
+    <g transform="rotate(67.5)">
+      <path d="M 0 -64 C 5 -52 -2 -46 3 -40 L -4 -40 C -7 -46 1 -52 0 -64 Z"/>
+      <path d="M 0 64 C -5 52 2 46 -3 40 L 4 40 C 7 46 -1 52 0 64 Z"/>
+      <path d="M -64 0 C -52 -5 -46 2 -40 -3 L -40 4 C -46 7 -52 -1 -64 0 Z"/>
+      <path d="M 64 0 C 52 5 46 -2 40 3 L 40 -4 C 46 -7 52 1 64 0 Z"/>
+    </g>
+    <!-- Hollow Golden Sun Ring -->
+    <path fill-rule="evenodd" d="M 0 -36 A 36 36 0 1 1 0 36 A 36 36 0 1 1 0 -36 Z M 0 -25 A 25 25 0 1 0 0 25 A 25 25 0 1 0 0 -25 Z"/>
+  </g>
+</svg>

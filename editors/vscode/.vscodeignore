@@ -1,0 +1,6 @@
+# The archives of the previous releases are not part of the extension.
+*.vsix
+
+# The tests of the catalogue run in Node, and they are not part of the
+# extension that the user installs.
+tests/**
