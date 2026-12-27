@@ -130,7 +130,7 @@ helios --version
 - Download and run [`helios-v4.14.1-x86_64-pc-windows-msvc.msi`](https://github.com/cmarin78/helios-lang/releases/download/v4.14.1/helios-v4.14.1-x86_64-pc-windows-msvc.msi) (includes `helios.exe`, `helios-lsp.exe`, `helios-dap.exe`, `helios_rt.lib`, EN/ES books, `man` pages, and adds `bin` to system `PATH`). Requires Visual Studio Build Tools (`link.exe`) for native `helios build`.
 
 **VS Code Extension:**
-- Install [`helios-4.13.1.vsix`](https://github.com/cmarin78/helios-lang/releases/download/v4.14.1/helios-4.13.1.vsix) via `code --install-extension helios-4.13.1.vsix`.
+- Install [`helios-4.14.1.vsix`](https://github.com/cmarin78/helios-lang/releases/download/v4.14.1/helios-4.14.1.vsix) via `code --install-extension helios-4.14.1.vsix`.
 
 Verify checksums with the `.sha256` files from the [v4.14.1 Release](https://github.com/cmarin78/helios-lang/releases/tag/v4.14.1). Full guide in [`docs/getting-started.md`](docs/getting-started.md).
 
