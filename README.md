@@ -3,17 +3,17 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/cmarin78/helios-lang/releases/tag/v4.13.1"><img src="https://img.shields.io/badge/release-v4.13.1-0f172a?style=flat-square" alt="v4.13.1"></a>
+  <a href="https://github.com/cmarin78/helios-lang/releases/tag/v4.14.1"><img src="https://img.shields.io/badge/release-v4.14.1-0f172a?style=flat-square" alt="v4.14.1"></a>
   <img src="https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-334155?style=flat-square" alt="MIT / Apache-2.0">
   <img src="https://img.shields.io/badge/C_deps-0-16a34a?style=flat-square" alt="0 C deps">
-  <img src="https://img.shields.io/badge/tests-9%2C195-2563eb?style=flat-square" alt="9,195 tests">
+  <img src="https://img.shields.io/badge/tests-9%2C200%2B-2563eb?style=flat-square" alt="9,200+ tests">
   <img src="https://img.shields.io/badge/parity-652_cases_(17%2F17)-7c3aed?style=flat-square" alt="652 parity cases">
   <img src="https://img.shields.io/badge/Rust-1.98%2B-ea580c?style=flat-square" alt="Rust 1.98+">
-  <img src="https://img.shields.io/badge/platform-Linux_(seccomp--BPF)-475569?style=flat-square" alt="Linux seccomp-BPF">
+  <img src="https://img.shields.io/badge/platform-Linux_%C2%B7_macOS_(ARM64)_%C2%B7_Windows_(x64)-475569?style=flat-square" alt="Linux, macOS ARM64, Windows x64">
 </p>
 
 <p align="center">
-  <a href="#quick-start-v4131-linux-x86_64">Quick Start</a> ·
+  <a href="#quick-start-v4141">Quick Start</a> ·
   <a href="docs/getting-started.md">Getting Started</a> ·
   <a href="ARCHITECTURE.md">Architecture</a> ·
   <a href="docs/benchmarks.md">Benchmarks</a> ·
@@ -21,7 +21,7 @@
   <a href="examples/">Examples</a> ·
   <a href="https://github.com/cmarin78/helios-flight-twin">FlightTwin Showcase</a> ·
   <a href="https://github.com/cmarin78/helios-edge-gate">EdgeGate Showcase</a> ·
-  <a href="https://github.com/cmarin78/helios-lang/releases/tag/v4.13.1">Download v4.13.1</a>
+  <a href="https://github.com/cmarin78/helios-lang/releases/tag/v4.14.1">Download v4.14.1</a>
 </p>
 
 ---
@@ -113,16 +113,26 @@ flowchart LR
 
 ---
 
-## Quick Start (`v4.13.1`, Linux `x86_64`)
+## Quick Start (`v4.14.1`)
 
+**Linux (`x86_64`):**
 ```bash
-curl -fsSLO https://github.com/cmarin78/helios-lang/releases/download/v4.13.1/helios-v4.13.1-linux-x86_64.tar.gz \
-  && mkdir -p "$HOME/.helios" && tar -xzf helios-v4.13.1-linux-x86_64.tar.gz -C "$HOME/.helios"
+curl -fsSLO https://github.com/cmarin78/helios-lang/releases/download/v4.14.1/helios-v4.14.1-x86_64-unknown-linux-gnu.tar.gz \
+  && mkdir -p "$HOME/.helios" && tar -xzf helios-v4.14.1-x86_64-unknown-linux-gnu.tar.gz --strip-components=1 -C "$HOME/.helios"
 export PATH="$HOME/.helios/bin:$PATH"
-helios --agent && helios run examples/01_hello.hl
+helios --version
 ```
 
-Verify checksum with `SHA256SUMS.txt` from the [v4.13.1 Release](https://github.com/cmarin78/helios-lang/releases/tag/v4.13.1). Full guide in [`docs/getting-started.md`](docs/getting-started.md).
+**macOS (`Apple Silicon / ARM64`):**
+- Download and run [`helios-v4.14.1-aarch64-apple-darwin.pkg`](https://github.com/cmarin78/helios-lang/releases/download/v4.14.1/helios-v4.14.1-aarch64-apple-darwin.pkg) (installs to `/usr/local/helios` and registers `/etc/paths.d/helios`), or extract `helios-v4.14.1-aarch64-apple-darwin.tar.gz`.
+
+**Windows (`x86_64`, MSI wizard with offline docs & `man`):**
+- Download and run [`helios-v4.14.1-x86_64-pc-windows-msvc.msi`](https://github.com/cmarin78/helios-lang/releases/download/v4.14.1/helios-v4.14.1-x86_64-pc-windows-msvc.msi) (includes `helios.exe`, `helios-lsp.exe`, `helios-dap.exe`, `helios_rt.lib`, EN/ES books, `man` pages, and adds `bin` to system `PATH`). Requires Visual Studio Build Tools (`link.exe`) for native `helios build`.
+
+**VS Code Extension:**
+- Install [`helios-4.13.1.vsix`](https://github.com/cmarin78/helios-lang/releases/download/v4.14.1/helios-4.13.1.vsix) via `code --install-extension helios-4.13.1.vsix`.
+
+Verify checksums with the `.sha256` files from the [v4.14.1 Release](https://github.com/cmarin78/helios-lang/releases/tag/v4.14.1). Full guide in [`docs/getting-started.md`](docs/getting-started.md).
 
 ---
 
