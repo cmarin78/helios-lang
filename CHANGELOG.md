@@ -1,5 +1,14 @@
 # Changelog (Public Mirror)
 
+## [4.24.0] - 2026-12-31
+
+### Added
+- **Storage, HA, Container & TOML-first IaC Wave (`STORE-002`, `HA-002`, `CTR-002`, `IAC-002`):** `+15` additive stdlib rules, `+21` tests, `+1` parity case (**`2,262` rules / `159` modules**, **`9,888` production tests**, **`661` parity cases**, **`FROZEN_SURFACE = 13_325_483_175_111_647_685`**), zero breaking changes, zero C dependencies:
+  - `std::objectstore` (`STORE-002`, +7): `obj_bucket_set_versioning`, `obj_list_versions`, `obj_set_retention` (WORM `governance`/`compliance`/`legal_hold`), `obj_multipart_{init,upload_part,complete,abort}`.
+  - `std::ha` (`HA-002`, +3): `ha_constraint_order`, `ha_constraint_colocate` (affinity / anti-colocation), `ha_constraints_list` with conflict detection and topological ordering in `ha_tick`.
+  - `std::container` (`CTR-002`, +2): `container_volume_validate` (TOML `[[mounts]]` with sensitive-host guards and `mount_digest`), `container_stats` (live cgroup v2 stats, `with sys, fs`).
+  - `std::state` & `std::system` (`IAC-002`, +3): `import_plan_json` (Terraform plan JSON migrator with secret redaction), `inventory_parse` (TOML inventory), `inventory_from_ini` (Ansible INI → canonical TOML migrator).
+
 ## [4.23.0] - 2026-12-31
 
 ### Added

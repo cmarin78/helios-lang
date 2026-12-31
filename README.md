@@ -3,18 +3,18 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/cmarin78/helios-lang/releases/tag/v4.23.0"><img src="https://img.shields.io/badge/release-v4.23.0-0f172a?style=flat-square" alt="v4.23.0"></a>
-  <img src="https://img.shields.io/badge/stdlib-159_modules_%C2%B7_2%2C247_rules-0284c7?style=flat-square" alt="159 modules, 2,247 rules">
+  <a href="https://github.com/cmarin78/helios-lang/releases/tag/v4.24.0"><img src="https://img.shields.io/badge/release-v4.24.0-0f172a?style=flat-square" alt="v4.24.0"></a>
+  <img src="https://img.shields.io/badge/stdlib-159_modules_%C2%B7_2%2C262_rules-0284c7?style=flat-square" alt="159 modules, 2,262 rules">
   <img src="https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-334155?style=flat-square" alt="MIT / Apache-2.0">
   <img src="https://img.shields.io/badge/C_deps-0-16a34a?style=flat-square" alt="0 C deps">
-  <img src="https://img.shields.io/badge/tests-9%2C867-2563eb?style=flat-square" alt="9,867 tests">
-  <img src="https://img.shields.io/badge/parity-660_cases_(17%2F17)-7c3aed?style=flat-square" alt="660 parity cases">
+  <img src="https://img.shields.io/badge/tests-9%2C888-2563eb?style=flat-square" alt="9,888 tests">
+  <img src="https://img.shields.io/badge/parity-661_cases_(17%2F17)-7c3aed?style=flat-square" alt="661 parity cases">
   <img src="https://img.shields.io/badge/Rust-1.98%2B-ea580c?style=flat-square" alt="Rust 1.98+">
   <img src="https://img.shields.io/badge/platform-Linux_%C2%B7_macOS_(ARM64)_%C2%B7_Windows_(x64)-475569?style=flat-square" alt="Linux, macOS ARM64, Windows x64">
 </p>
 
 <p align="center">
-  <a href="#quick-start-v4230">Quick Start</a> ·
+  <a href="#quick-start-v4240">Quick Start</a> ·
   <a href="docs/getting-started.md">Getting Started</a> ·
   <a href="ARCHITECTURE.md">Architecture</a> ·
   <a href="docs/benchmarks.md">Benchmarks</a> ·
@@ -22,7 +22,7 @@
   <a href="examples/">Examples</a> ·
   <a href="https://github.com/cmarin78/helios-flight-twin">FlightTwin Showcase</a> ·
   <a href="https://github.com/cmarin78/helios-edge-gate">EdgeGate Showcase</a> ·
-  <a href="https://github.com/cmarin78/helios-lang/releases/tag/v4.23.0">Download v4.23.0</a>
+  <a href="https://github.com/cmarin78/helios-lang/releases/tag/v4.24.0">Download v4.24.0</a>
 </p>
 
 ---
@@ -114,19 +114,19 @@ flowchart LR
 
 ---
 
-## Quick Start (`v4.23.0`)
+## Quick Start (`v4.24.0`)
 
 **Linux (`x86_64`):**
 ```bash
-curl -fsSLO https://github.com/cmarin78/helios-lang/releases/download/v4.23.0/helios-v4.23.0-x86_64-unknown-linux-gnu.tar.gz \
-  && mkdir -p "$HOME/.helios" && tar -xzf helios-v4.23.0-x86_64-unknown-linux-gnu.tar.gz --strip-components=1 -C "$HOME/.helios"
+curl -fsSLO https://github.com/cmarin78/helios-lang/releases/download/v4.24.0/helios-v4.24.0-x86_64-unknown-linux-gnu.tar.gz \
+  && mkdir -p "$HOME/.helios" && tar -xzf helios-v4.24.0-x86_64-unknown-linux-gnu.tar.gz --strip-components=1 -C "$HOME/.helios"
 export PATH="$HOME/.helios/bin:$PATH"
 helios --version
 ```
 
-Verify checksums with the `.sha256` file from the [v4.23.0 Release](https://github.com/cmarin78/helios-lang/releases/tag/v4.23.0).
+Verify checksums with the `.sha256` file from the [v4.24.0 Release](https://github.com/cmarin78/helios-lang/releases/tag/v4.24.0).
 
-> **macOS (`ARM64`), Windows (`x64`), and VS Code `.vsix`:** the latest prebuilt installers are currently on the [v4.14.1 Release](https://github.com/cmarin78/helios-lang/releases/tag/v4.14.1) until rebuilt for `v4.23.0`:
+> **macOS (`ARM64`), Windows (`x64`), and VS Code `.vsix`:** the latest prebuilt installers are currently on the [v4.14.1 Release](https://github.com/cmarin78/helios-lang/releases/tag/v4.14.1) until rebuilt for `v4.24.0`:
 
 **macOS (`Apple Silicon / ARM64`, `v4.14.1`):**
 - Download and run [`helios-v4.14.1-aarch64-apple-darwin.pkg`](https://github.com/cmarin78/helios-lang/releases/download/v4.14.1/helios-v4.14.1-aarch64-apple-darwin.pkg) (installs to `/usr/local/helios` and registers `/etc/paths.d/helios`), or extract `helios-v4.14.1-aarch64-apple-darwin.tar.gz`.
