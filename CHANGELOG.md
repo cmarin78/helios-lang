@@ -1,5 +1,12 @@
 # Changelog (Public Mirror)
 
+## [4.24.1] - 2026-12-31
+
+### Fixed
+- **`std::container` seccomp allowlist:** added `bind`, `fchmodat`, `listen`, `getsockname`, `setsockopt`, and (`x86_64`) `accept`/`chmod` (`accept4` and `fchmod` were already allowed) so rootless HTTP/TCP services can bind and listen inside containers.
+- **`std::container::container_start` (rootless shim stdio leak):** detached the shim parent's `stdin`/`stdout`/`stderr` (`dup2` to `/dev/null`, or `close` on failure) before `waitpid(grandchild)` so callers with piped stdout/stderr receive EOF as soon as `start` returns.
+- **`std::toml::is_valid`:** fell back to `parse_nested_document` so valid multiline arrays (e.g. `copy = [\n  "dir:/",\n]`) and nested TOML documents return `true`, matching `std::toml::parse_nested`.
+
 ## [4.24.0] - 2026-12-31
 
 ### Added
