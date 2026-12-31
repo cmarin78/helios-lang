@@ -1,5 +1,16 @@
 # Changelog (Public Mirror)
 
+## [4.23.0] - 2026-12-31
+
+### Added
+- **Modern Zero-JS Web UI (`UI-002`) & Agent-Style TUI (`TERM-002` + `TERM-003`):** `+20` new stdlib rules, `+30` tests (**`2,247` rules / `159` modules**, **`9,867` production tests**, **`660` parity cases**, **`FROZEN_SURFACE = 5_381_471_040_794_120_490`**), zero C dependencies, zero external JS/frameworks:
+  - `std::ui` (`UI-002`): `ui_zero_js_drawer`, `ui_zero_js_popover`, `ui_zero_js_tabs`, `ui_zero_js_theme_toggle`, `ui_zero_js_shell`, `ui_zero_js_form` (native HTML5/CSS3, 0 `<script>`, 0 external URLs, strict XSS/action gate).
+  - `std::term` (`TERM-002`): `term_theme_style` (5 palettes), `term_input_box`, `term_select_list`, `term_tabs`, `term_modal`, `term_status_bar`, `term_enable_mouse`, `term_disable_mouse` (`with io`), and SGR 1006 mouse parsing in `term_parse_event`.
+  - `std::term` (`TERM-003`): `term_markdown`, `term_diff_view`, `term_tool_card`, `term_spinner_frame`, `term_box_rounded`, `term_progress_bar` (rounded boxes, subtle theme roles, ESC/CSI/OSC sanitization).
+
+### Documentation
+- `docs/std/mcp.md`: cross-referenced `std::sandbox::jail_create` and `std::sandbox::jail_close` in *The jail gates every method*.
+
 ## [4.22.0] - 2026-12-31
 
 ### Added
