@@ -1,5 +1,14 @@
 # Changelog (Public Mirror)
 
+## [4.21.0] - 2026-12-31
+
+### Added
+- **Persistent Zero-JSON GPU Primitives (`GPU-012`):** `+4` new rules in `std::gpu` (`with sys, fs`, pure `vulkan1.0` SPIR-V validated with `spirv-val`, zero C dependencies — **`2,223` rules / `159` modules**, **`9,832` production tests**, **`FROZEN_SURFACE = 14_311_592_695_288_941_022`**):
+  - `buffer_elementwise(a, b, op)` (`add`/`sub`/`mul`/`div`/`relu`/`gelu`/`silu`, `0–1.51e-7` diff, `0.08–0.18 ms`).
+  - `buffer_reduce(handle, op)` (`sum`/`max`/`min`/`mean`, shared-memory reduction, `0–2.14e-7` mean diff, `0.02–0.14 ms`).
+  - `buffer_softmax(handle)` (stable row-wise softmax, `2×600` `8.91e-10` diff, `0.104 ms`).
+  - `buffer_conv2d(...)` (direct `CHW` convolution with grid-stride loop, `2048×2048` `0` diff, `0.393 ms`).
+
 ## [4.20.1] - 2026-12-30
 
 ### Performance
