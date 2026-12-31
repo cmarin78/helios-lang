@@ -1,5 +1,16 @@
 # Changelog (Public Mirror)
 
+## [4.24.2] - 2026-12-31
+
+### Added
+- **`std::container` shared network namespace joining:** `container_start` now reads `linux.namespaces` from the bundle `config.json` and joins an existing network namespace via `setns(CLONE_NEWNET)` when a `{"type":"network","path":"/proc/<pid>/ns/net"}` entry is present.
+
+### Fixed
+- **`std::oci::runtime_spec_validate`:** preserved optional non-empty `linux.namespaces[].path` entries (rejecting non-strings, NUL bytes, relative paths, and `..` components) instead of silently stripping them to `{"type": name}`.
+- **`std::container` rootless shared-namespace pods:** automatically joined the leader's user namespace (`/proc/<pid>/ns/user` or explicit `{"type":"user","path":"..."}`) via `setns(CLONE_NEWUSER)` before `setns(CLONE_NEWNET)`, skipping `unshare(CLONE_NEWUSER)` and `setgroups`/`uid_map`/`gid_map` writes.
+- **`std::container` seccomp allowlist & loopback:** added `connect`, `getpeername`, `getsockopt`, `recvmsg`, `sendmsg`, and `shutdown` to `SECCOMP_ALLOW`, and brought `lo` up (`IFF_UP | IFF_RUNNING`) inside newly created `CLONE_NEWNET` namespaces.
+- **`std::net::udp_send_bytes`:** included the underlying OS error detail in the failure message.
+
 ## [4.24.1] - 2026-12-31
 
 ### Fixed
