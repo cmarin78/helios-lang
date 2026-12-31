@@ -1,5 +1,13 @@
 # Changelog (Public Mirror)
 
+## [4.20.1] - 2026-12-30
+
+### Performance
+- **`std::gpu::buffer_matmul` (`GPU-011`):** added `MATMUL_TILED_SPIRV` (`vulkan1.0`, `64×64` workgroup tile, `8×4` register micro-tile, `vec4` loads/stores, `fma`, shared-memory padding) with exact fallback to `MATMUL_SPIRV` `16×16`:
+  - **RTX 4060 Ti kernel:** `512×512` `0.157 → 0.033 ms` (**`4.76×`**, tied with cuBLAS `0.031 ms`), `1024×1024` `1.121 → 0.217 ms` (**`5.17×`**), `2048×2048` `8.910 → 1.543 ms` (**`5.77×`**, `1.9×` faster than TF CUDA kernel, `1.18×` of cuBLAS).
+  - **API end-to-end:** `2048×2048` `9.761 → 1.822 ms` (**`5.36×`**).
+  - **Exactness:** `max_abs_diff = 0.000e0` vs fallback on `512`/`1024`/`2048`, identical across RTX 4060 Ti and RX 6700 XT (`66/66` GPU tests).
+
 ## [4.20.0] - 2026-12-30
 
 ### Added
