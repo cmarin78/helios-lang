@@ -1,5 +1,128 @@
 # Changelog (Public Mirror)
 
+## [4.20.0] - 2026-12-30
+
+### Added
+- **Pure Scientific & Vision Completion Wave (`DS-018`..`DS-024`):** `+23` new stdlib rules, `+100` tests, `+5` parity cases (**`2,219` rules / `159` modules**, **`9,824` production tests**, **`660` parity cases**), pure Rust with zero C dependencies:
+  - `std::image` (`DS-018`): `read_jpeg` (`with fs`, baseline SOF0 decoder with YCbCr 4:4:4/4:2:2/4:2:0, DQT/DHT/DRI/SOS, IDCT 8x8, `O_NOFOLLOW`), `rgb_to_bgr`, `rgb_to_hsv`, `bgr_to_rgb`.
+  - `std::image` (`DS-019`): `describe_brief`, `match_descriptors`, `homography_ransac`, `stitch_pair`, `graph_cut_segment`, `spectral_cluster_colors`.
+  - `std::dl` (`DS-020`): `sequential_*` extended with `avg_pool2d`, `global_avg_pool2d`, `depthwise_conv2d`, `lr_schedule` (`constant`/`cosine`/`step`), and `val_split` (validation early stopping + best checkpoint tracking).
+  - `std::image` (`DS-022`): `camera_project`, `camera_calibrate_dlt`, `fundamental_8point`, `triangulate_point`, `stereo_disparity_bm`.
+  - `std::image` (`DS-023`): `optical_flow_lk`, `track_template_ncc`, `mjpeg_split_frames` (`with fs`), `camera_v4l2_probe` (`with sys, fs`).
+  - `std::image` & `std::onnx` (`DS-024`): `ocr_segment_lines`, `ocr_segment_chars`, `ocr_match_templates`, `onnx_check_compat` (`with fs`).
+
+### Fixed
+- **Clippy & Parity Hygiene (`DS-021`):** fixed 2 pre-existing clippy warnings in `runtime/helios-rt/tests/ml.rs`, 2 `needless_range_loop` warnings in `runtime/helios-rt/src/nlp_struct.rs`, 1 `cargo fmt` line in `compiler/helios-typeck/src/lower/builtins_data_ml.rs`, repaired unclosed raw string in `tests/parity/src/cases.rs` (`dl_rnn_cnn_sequential`), and refreshed 7 drifted parity expectations.
+
+## [4.19.0] - 2026-12-30
+
+### Added
+- **Full Python Ecosystem Parity Wave (`DS-011`..`DS-017`):** `+50` new stdlib rules, `+201` tests, `+3` parity cases (**`2,196` rules / `159` modules**, **`9,724` production tests**, **`655` parity cases**), pure Rust with zero C dependencies:
+  - `std::http` (`DS-011`): `url_join`, `url_parse_query`, `url_encode`, `url_decode`, `robots_allowed`, `cookie_jar_parse`, `cookie_jar_header`, `html_parse`, `html_select`, `html_text`, `xml_parse`, `xml_select`.
+  - `std::filesystem` (`DS-012`): `pdf_extract_text`, `docx_extract_text`, `xlsx_read_sheet` (`with fs`, pure-Rust zlib/ZIP).
+  - `std::text` (`DS-013`): `sentence_split`, `remove_stopwords`, `stem_porter`, `ngrams`, `tfidf_fit_transform`, `cosine_similarity`.
+  - `std::agent` (`DS-014`): `lda_fit`, `nmf_fit`, `ngram_lm_generate`, `pos_tag_simple`, `ner_extract_simple`, `intent_match`.
+  - `std::dl` (`DS-015`): `rnn_cell_forward`, `lstm_cell_forward`, `gru_cell_forward`, `rnn_fit_bptt`, `batch_norm2d_backward`, plus `dropout`/`batch_norm`/`conv2d`/`max_pool2d`/`batch_size`/`patience` in `sequential_*`.
+  - `std::ml` (`DS-016`): `gmm_fit_predict`, `isolation_forest_score`, `adaboost_fit_predict`, `voting_predict`, `tsne_embed`, `hierarchical_cluster`, `collab_recommend`, `q_learning_train`.
+  - `std::image` & `std::onnx` (`DS-017`): `resize`, `rotate90`, `flip`, `median_filter`, `equalize_hist`, `harris_corners`, `homography_dlt`, `warp_perspective`, `read_png`, `write_png`, plus ONNX forward operators `Pad`, `Resize`, `LeakyRelu`, `Elu`, `Gather`, `Slice`.
+
+### Fixed
+- `std::oci::oci_runtime_spec_build`: accepts `env` in `overrides_json` alongside `env_extra`.
+- `std::filesystem::copy_file`: preserves Unix permissions (`+x` / `0755`) from the source file.
+- `std::http::download_file`: returns `Ok({status, headers, size: 0, sha256: ""})` on HTTP `401`/`403` without creating the destination file so private registries can read `WWW-Authenticate`.
+
+## [4.18.0] - 2026-12-30
+
+### Added
+- **Streaming HTTP Client (`HTTP-CLIENT-STREAM-001`):** `std::http::{request_stream_open, request_stream_read, request_stream_close}` (`with net`) with incremental chunked/SSE decoding, safe redirects (stripping auth headers cross-origin), and hardened HTTPS/curl path.
+- **Data Science & ML Final Parity (`DS-010a/b/c`):** `2,146` stdlib rules / `159` modules, `9,523` production tests:
+  - `std::ml`: `count_vectorizer_matrix`, `column_transformer_fit_transform`, `pipeline_fit`, `pipeline_predict`.
+  - `std::dl` / `std::tensor`: `mnist_extract`, `csv_batches`, `image_dir_manifest`, and Vulkan-backed `autograd_backward_gpu` (verified `max_abs_diff = 0` vs CPU).
+  - `std::dataframe`: `dt_parse_epoch_days`, `dt_cast_date`, `handle_dt_cast_date`, `dt_sort`, `dt_resample_agg`.
+
+### Changed
+- `std::gpu` (Vulkan): raised `MAX_PERSISTENT_HANDLES` and `MAX_COMMAND_DESCRIPTOR_SETS` from `1,024` to `16,384` (zero extra overhead on `slim_leaf`).
+
+### Fixed
+- `std::container::container_start` (rootless Linux): verified end-to-end with `alpine:3.20` (no Docker, no `sudo`, no `tar`, no `gunzip`):
+  - `chdir(canonical_rootfs)` after `MS_BIND|MS_REC` before `pivot_root`.
+  - Mount `/proc`, `/dev`, and `/sys` before `umount2("/.pivot_root", MNT_DETACH)` (satisfies kernel `mount_too_revealing()`).
+  - Bind-mount `/dev/{null,zero,full,random,urandom,tty}` from `/.pivot_root/dev/*` instead of `mknod` in rootless user namespaces.
+
+## [4.17.1] - 2026-12-30
+
+### Fixed
+- `std::container::container_start` (rootless Linux): performed a second `fork()` after `unshare(CLONE_NEWPID)` + `setgroups`/`uid_map`/`gid_map` (with `pid_pipe`/`err_pipe` `O_CLOEXEC` to avoid `Command::pre_exec` pipe deadlocks and return the real PID 1 in the new PID namespace) so `/proc` mounts succeed without `EPERM`, and bind-mounted the canonical absolute rootfs path onto itself before `fchdir`/`pivot_root` to avoid `EINVAL`.
+
+## [4.17.0] - 2026-12-30
+
+### Added
+- **Data Science & ML (`DS-001`..`DS-009`):** Complete functional parity across pandas, Polars, matplotlib/seaborn, scikit-learn, and Keras-style sequential models (`2,130` stdlib rules / `159` modules):
+  - `std::dataframe` (`DS-001`, `DS-003`, `DS-009a`, handle plan polish): `show`, `to_markdown`, `fill_null`, `fill_null_stat`, `fill_null_text`, `is_null`, `rename_column`, `drop_column`, `value_counts`, `crosstab`, `str_transform`, `str_contains`, `str_extract`, `str_regex_replace`, `dt_part`, `dt_trunc`, `with_column_expr`, `when_then_otherwise`, `cast_column`, `describe_by_group`, `lazy_with_column_expr`, `plan_with_column_expr`, plus typed handle parity (`handle_with_column_expr`, `handle_when_then_otherwise`, `handle_cast_column`, `handle_fill_null_text`, `handle_dt_trunc`, `handle_str_extract`, `handle_str_regex_replace`).
+  - `std::ml` (`DS-002`, `DS-004`, `DS-005`, `DS-008`): `knn_predict`, `gaussian_nb_train`, `gaussian_nb_predict`, `ridge_regression`, `lasso_regression`, `cross_val_score`, `permutation_importance`, `precision_recall_curve`, `count_vectorizer`, `multinomial_nb_train`, `multinomial_nb_predict`, `bernoulli_nb_train`, `bernoulli_nb_predict`, `grid_search`, `randomized_search`.
+  - `std::dl` (`DS-006`, `DS-007`): `embedding_lookup`, `sequential_summary`, `sequential_fit`, `sequential_predict`, `sequential_evaluate`, `tokenize`.
+  - `std::chart` (`DS-009b`): `scatter_grouped`, `bar_labeled`, `line_with_trend` (deterministic XML-escaped SVG).
+- **HTTP Streaming & UI (`UI-NATIVE-001`):**
+  - `std::http::{respond_stream_begin, respond_stream_chunk, respond_stream_end}` (`with net`, chunked HTTP/1.1 streaming with immediate flush).
+  - `std::ui::{ui_multi_line_chart, ui_stacked_bar_chart}`, `data-hl-trigger="load"`, keyed focus/selection/scroll restoration, and opt-in `ui_zero_js` / `ui_native` (Wayland + Vulkan quad rasterizer) modules.
+- **Compiler & Tooling Ergonomics (`DX-001`..`DX-004`):**
+  - Rust-style raw string literals (`r"..."`, `r#"..."#`, up to 255 `#`) in lexer and grammar (`1,872` lines).
+  - Multi-diagnostic `helios check` across imported files (`MAX_CHECK_DIAGNOSTICS = 64`).
+  - `docs/adr/ADR-0014-named-and-default-args.md` (named and default arguments design ADR).
+
+### Fixed
+- `tooling/helios-density`: stopped rewriting qualified `show`/`print` after `::` or `.` and removed the `std::dataframe::print` workaround alias (`DX-001`).
+
+## [4.16.1] - 2026-12-29
+
+### Added
+- `std::autodiff::synthesize_adjoint(function, num_inputs) -> Result<Text, Text>`: AOT reverse-mode adjoint GLSL 450 compute shader generator supporting both scalar expressions (bindings `0..2`) and semicolon-separated multi-output VJP expressions (adding binding `3` for `cotangents`), verified live on NVIDIA RTX 4060 Ti via `std::gpu` (`err < 1e-5`).
+- `std::http::download_file(url, headers, dest_path, max_bytes) -> Result<Text, Text>` (`with net, fs`): streaming binary download to disk (`O_NOFOLLOW`, atomic rename, max 5 redirects, strips `Authorization`/`Proxy-Authorization`/`Cookie` cross-origin, streaming SHA-256).
+- `std::http::respond_async_bytes(server, request, status, headers, body) -> Result<Boolean, Text>` (`with net`): binary-safe async HTTP responses preserving embedded NUL bytes.
+- `std::compress::{gorilla_decode_checked, snappy_decompress_checked}`: explicit `Result<..., Text>` decoders alongside existing total decoders (`K2H-004`).
+- `docs/adr/ADR-0013-modeling-ergonomics-roadmap.md`: evaluation of multiple dispatch, affine handle checks, and content-addressed MIR caching under Helios core invariants.
+
+### Fixed
+- `compiler/helios-typeck/src/project.rs`: self-qualified calls and constants inside imported modules (`K2H-002`) and module file attribution for merged-pass diagnostics naming qualified symbols (`K2H-001`).
+- `runtime/helios-rt/src/autodiff.rs`: corrected `tanh` first and second derivatives (`1 - tanh²(x)` and `-2·tanh(x)(1 - tanh²(x))` instead of using the raw input `x`).
+- `runtime/helios-rt/src/ui.rs`: removed extra closing brace in `ui_canvas_svg` pan/zoom controller script (`});}}})();` → `});}})();`).
+
+## [4.16.0] - 2026-12-28
+
+### Added
+- **Push constants, specialization constants & batch command buffers (`GPU-008`)**: `std::gpu::{shader_load_spirv_ext, cmd_begin, cmd_dispatch, cmd_barrier, cmd_submit_wait, cmd_free}` (`with sys, fs`). On RTX 4060 Ti: 250 dispatches + 250 barriers + 1 submit/wait in **`801.462 µs`** (**`3.206 µs/dispatch`**, **~8.2–8.6×** faster than `GPU-007`).
+- **Async GPU command submit & per-binding descriptor offsets (`GPU-010`)**: `std::gpu::{cmd_submit, cmd_poll, cmd_wait, cmd_dispatch_offsets}` (`with sys, fs`), verified live in parallel across **RTX 4060 Ti + RX 6700 XT** with `minStorageBufferOffsetAlignment` validation and `in_flight` UAF guards.
+- **Compact `std::bytes` fast primitives (`BYTES-004`, `GPU-009`)**: `std::bytes::{write_u32_le, copy_range, repack_strided, to_text}` (`repack_strided` 1M blocks 34→36 B in **`13.45 ms`** `--opt-speed`) and `std::gpu::{buffer_write_bytes, buffer_download_bytes_into}` for in-place VRAM updates and partial downloads.
+- **Orchestrator Tier 1 (`ORCH-001`, `ORCH-002`)**: `std::toml::{parse_nested, get_nested}` (canonical JSON with nested tables, `[[array_of_tables]]`, inline tables) and `std::oci::oci_layer_pack` (deterministic streaming `.tar.gz` writer with `openat`/`O_NOFOLLOW`, `diff_id`/`digest` SHA-256).
+- **Orchestrator Tier 2 (`ORCH-003`, `ORCH-004`, `ORCH-005`)**: `std::container` (`pivot_root`, `seccomp-BPF`, `userns`, `/proc`/`/dev`/`/sys`, `O_NOFOLLOW` logs, `container_exec`, `container_logs`, `container_overlay_mount`), `std::netlink` (`bridge_create`, `veth_create`, `link_move_netns`, `nat_plan_rule`, `nat_apply_rule`), and `std::cluster_transport::{bind_mtls, peer_identity}` (Ed25519 mTLS, strict CIDR allowlist, `ZeroizingBytes`).
+- **Orchestrator Tier 3 & E2E (`ORCH-006`, `ORCH-006B`, `ORCH-007`)**: `std::hypervisor::{vm_boot_plan, vm_boot_linux}` (`bzImage` HdrS, e820, `COM1`, `virtio-mmio` blk/net incl. non-blocking RX queue 0, KVM long mode, watchdog `SIGALRM`) and [`examples/18_orchestra/`](examples/18_orchestra/) E2E pipeline (byte-identical interpreter vs native ×4).
+
+### Changed / Fixed
+- **GPU & bytes 64-bit caps raised**: `MAX_PERSISTENT_BUFFER_BYTES` `1 → 32 GiB`, `MAX_SHADER_BINDINGS` `16 → 32`, `MAX_BYTES` (`std::bytes::new`) `256 MiB → 2 GiB`, `MAX_MMAP_BYTES` `64 GiB`.
+- **Effect-law parity with `seccomp-bpf`**: Vulkan hardware rules (`buffer_*`, `shader_*`, `cmd_*`) declare `&[Effect::Sys, Effect::Fs]`, enabling `helios run` and `--interp` against real GPUs; `std::cluster_transport::{bind, bind_mtls}` declare `Effect::Sys` alongside `net` / `net, fs` for their listener thread (`clone`).
+- **Docs**: fixed `std::fs::read_text` → `std::filesystem::read_text` in `docs/std/raft.md`.
+
+### Surface & Tests
+- **`2,066` rules** of **`159` modules** (`FROZEN_SURFACE = 202_208_847_211_913_050`), **`9,302` production tests**, **`652` parity cases** (`17/17`).
+
+## [4.15.0] - 2026-12-28
+
+### Added
+- **Persistent VRAM GPU buffers (`GPU-006`)**: `std::gpu::{buffer_upload, buffer_matmul, buffer_download, buffer_free}` over `SESSION_POOL` (`f32`, monotonic `BTreeMap` handles, max `1024` handles / `1 GiB`). On RTX 4060 Ti (Vulkan): 5-matmul chain **`512³` `0.238 ms/call`**, **`1024³` `1.329 ms/call`** (`7.14×` vs Helios CPU, `14.99×` vs NumPy OpenBLAS `1t`), **`2048³` `9.75 ms/call`**.
+- **Raw GPU byte buffers & custom SPIR-V (`GPU-007`)**: `std::gpu::{buffer_upload_bytes, buffer_download_bytes, shader_load_spirv, shader_dispatch, shader_free}` (`0x07230203` magic/alignment checks, zero JSON, `gpu::reset_state()` wired globally). On RTX 4060 Ti: 1,000 chained `shader_dispatch` calls at **`26.4–27.6 µs/dispatch`**.
+- **Compact mutable `std::bytes` (`BYTES-001`, `BYTES-002`)**: `std::bytes::{new, len, get, set, count, free}` (`1 B/elem`, `0` grammar changes) with inline Cranelift `load8`/`store8` fast-path. `sieve_1m`: **`28.959 ms → 1.362 ms`** (`21.3×`), **`2,764 KB` RSS** (`3.5×` less than `List<Integer>`, ahead of Go `u8` `2.021 ms`).
+- **Zero-copy `mmap` & typed views (`BYTES-003`)**: `std::bytes::{from_mmap, read_u32_le, read_f16, read_f32, write_f32}` reusing `O_NOFOLLOW` + `MADV_RANDOM` (64 MiB / 1,000 random reads: `+13.0 MB` native / `+4.1 MB` interp RSS, read-only guard on `set`/`write_f32`).
+- **Windows x64 MSVC & branded WiX v5 MSI (`WIN-001`, `PKG-001`)**: `link_windows_msvc` (`link.exe` + `vswhere.exe` discovery + CRT libs), `helios_rt.lib` resolution, `Target::Native::triple()` unified with `host_triple()`, `WixUI_FeatureTree` wizard with Helios logo/license/books/man pages, and `doc.rs`/`viewer.rs` Windows browser discovery.
+- **macOS `arm64` packaging & `kqueue` watcher (`MACOS-002`)**: real `kqueue` watcher and `packaging/macos/build_pkg.sh` bundling man pages and EN/ES offline books.
+
+### Performance
+- **Text/CSV parsing (`PERF-016`)**: fused arena allocations in `prearch_text_split`, `answer_error`, `answer_number`, strict ASCII `trim` fast-path, and `fast_num` decimal exact parsing. `text_parse_20k`: **`41.972 → 19.696 ms` slim** / **`14.843 ms` `--opt-speed`** (`1.76–2.42×` faster than Python, `0.00e+00` agreement).
+- **Recursive scalar specialization (`PERF-017`)**: base-case unrolling in `codegen.rs` preserving `MAX_RECURSION_DEPTH = 1024`, `exit 71`, and checked arithmetic. `fib_40`: **`291.575 → 121.713 ms`** (`2.40×`, ahead of Rust `167.9 ms`, Blood `169.6 ms`, Go `291.3 ms`).
+- **Vulkan `SESSION_POOL` reuse in `matmul_f32_on`**: `dispatch_pipeline` `2×2` probe **`110.549 → 0.023 ms`** (`4,725×`), `512³` **`149.852 → 32.752 ms`** (`4.58×`).
+
+### Surface & Tests
+- **`2,035` rules** of **`159` modules** (`FROZEN_SURFACE = 11_103_107_872_981_022_811`), **`9,226` production tests**, **`652` parity cases** (`17/17`).
+
 ## [4.13.1] - 2026-12-24
 - **Parquet Text E2E `2.2×` faster & `−98.5%` RSS**: single-pass `HLDF1` row-count validation and `DataFrameRowCount` trusted in `loop_arena` (`0.58 → 0.26–0.27 s`, Max RSS **`309 MB → 4.5 MB`**).
 
