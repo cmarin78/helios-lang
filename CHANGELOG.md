@@ -1,5 +1,15 @@
 # Changelog (Public Mirror)
 
+## [4.22.0] - 2026-12-31
+
+### Added
+- **Command-Buffer Built-in GPU Recording (`GPU-013`):** `+4` new rules in `std::gpu` (`with sys, fs`, zero JSON, zero C dependencies — **`2,227` rules / `159` modules**, **`9,837` production tests**, **`FROZEN_SURFACE = 10_825_812_867_095_868_610`**) amortizing one `vkQueueSubmit + fence` across chained kernels:
+  - `cmd_matmul(cmd, a, b, out)` (reuses `MATMUL_TILED_SPIRV` / fallback `MATMUL_SPIRV`).
+  - `cmd_elementwise(cmd, a, b, out, op)` (`add`/`sub`/`mul`/`div`/`relu`/`gelu`/`silu`, supports in-place aliasing).
+  - `cmd_softmax(cmd, input, out)` (stable row-wise softmax).
+  - `cmd_conv2d(cmd, input, kernel, out, ...)` (direct `CHW` convolution).
+- **Amortized RTX 4060 Ti latency:** `elementwise add 1024×1024` `0.1319 → 0.0206 ms/op` (**`6.42×`**), `softmax 1024×1024` `0.1729 → 0.0271 ms/op` (**`6.39×`**), `conv2d 2048×2048` `0.3991 → 0.1540 ms/op` (**`2.59×`**).
+
 ## [4.21.0] - 2026-12-31
 
 ### Added
