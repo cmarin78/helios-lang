@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 380" role="img" aria-label="Helios v4.25.0 Architecture">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#111d35"/>
+    </linearGradient>
+    <linearGradient id="accentBlue" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+    <linearGradient id="accentGreen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <rect width="1120" height="380" rx="16" fill="url(#bg)"/>
+  <rect x="1" y="1" width="1118" height="378" rx="15" fill="none" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="40" y="48" fill="#f8fafc" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="22" font-weight="700">Helios v4.25.0 — Zero-Dependency Sovereign Runtime</text>
+  <text x="40" y="72" fill="#94a3b8" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13">In-process TLS 1.3 (zero curl) · Rootless OCI Pods (shared netns + devpts) · 7 Algebraic Effects · Byte-for-Byte Parity</text>
+  <rect x="860" y="28" width="220" height="34" rx="17" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="970" y="50" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="12" font-weight="600">159 Modules · 2,266 Rules</text>
+
+  <!-- Layer 1: Compiler -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="102" width="235" height="232" rx="12" fill="#0f172a" stroke="#334155"/>
+    <rect x="40" y="102" width="235" height="6" rx="3" fill="url(#accentBlue)"/>
+    <text x="60" y="132" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700">Compiler &amp; IR</text>
+    <text x="60" y="156" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11.5">helios-syntax</text>
+    <text x="60" y="176" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">• \x1b, \e, \uXXXX escapes</text>
+    <text x="60" y="196" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">• Raw strings r#"..."#</text>
+    <text x="60" y="220" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11.5">helios-typeck / MIR</text>
+    <text x="60" y="240" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">• SI dimensional types</text>
+    <text x="60" y="260" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">• 7 algebraic effects</text>
+    <text x="60" y="284" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11">Single Canonical IR</text>
+    <text x="60" y="304" fill="#64748b" font-family="ui-monospace, monospace" font-size="10.5">Native · Interp · WASM</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <path d="M 275 218 L 303 218" stroke="#38bdf8" stroke-width="2" fill="none"/>
+  <polygon points="301,212 313,218 301,224" fill="#38bdf8"/>
+
+  <!-- Layer 2: Network & TLS (NEW in v4.25.0) -->
+  <g filter="url(#shadow)">
+    <rect x="315" y="102" width="235" height="232" rx="12" fill="#0f172a" stroke="#10b981"/>
+    <rect x="315" y="102" width="235" height="6" rx="3" fill="url(#accentGreen)"/>
+    <text x="335" y="132" fill="#ecfdf5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700">In-Process HTTP / TLS</text>
+    <text x="335" y="156" fill="#34d399" font-family="ui-monospace, monospace" font-size="11">NEW: ZERO curl subprocesses</text>
+    <text x="335" y="180" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">• tls_wire::TlsClientStream</text>
+    <text x="335" y="200" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">• VerifyFull + SAN (DNS &amp; IP)</text>
+    <text x="335" y="220" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">• Fail-closed trust store</text>
+    <text x="335" y="240" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">• In-memory mTLS (no tmp PEM)</text>
+    <text x="335" y="260" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">• Chunked, redirects &amp; SSE</text>
+    <text x="335" y="284" fill="#34d399" font-family="ui-monospace, monospace" font-size="11">100 HTTP · 29 TLS tests</text>
+    <text x="335" y="304" fill="#64748b" font-family="ui-monospace, monospace" font-size="10.5">0 Command::new("curl")</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <path d="M 550 218 L 578 218" stroke="#10b981" stroke-width="2" fill="none"/>
+  <polygon points="576,212 588,218 576,224" fill="#10b981"/>
+
+  <!-- Layer 3: Rootless OCI Runtime -->
+  <g filter="url(#shadow)">
+    <rect x="590" y="102" width="235" height="232" rx="12" fill="#0f172a" stroke="#334155"/>
+    <rect x="590" y="102" width="235" height="6" rx="3" fill="#6366f1"/>
+    <text x="610" y="132" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700">Rootless OCI Engine</text>
+    <text x="610" y="156" fill="#a5b4fc" font-family="ui-monospace, monospace" font-size="11">container.rs · oci.rs</text>
+    <text x="610" y="180" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">• Shared netns (userns+netns)</text>
+    <text x="610" y="200" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">• Preserved namespaces[].path</text>
+    <text x="610" y="220" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">• Private devpts + /dev/ptmx</text>
+    <text x="610" y="240" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">• epoll_wait/pwait2 + clone3</text>
+    <text x="610" y="260" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">• Exec timeout raised to 24 h</text>
+    <text x="610" y="284" fill="#a5b4fc" font-family="ui-monospace, monospace" font-size="11">Zero Docker · Zero sudo</text>
+    <text x="610" y="304" fill="#64748b" font-family="ui-monospace, monospace" font-size="10.5">seccomp-BPF + loopback UP</text>
+  </g>
+
+  <!-- Arrow 3 -> 4 -->
+  <path d="M 825 218 L 853 218" stroke="#6366f1" stroke-width="2" fill="none"/>
+  <polygon points="851,212 863,218 851,224" fill="#6366f1"/>
+
+  <!-- Layer 4: Stdlib Helpers & Compute -->
+  <g filter="url(#shadow)">
+    <rect x="865" y="102" width="215" height="232" rx="12" fill="#0f172a" stroke="#334155"/>
+    <rect x="865" y="102" width="215" height="6" rx="3" fill="#f59e0b"/>
+    <text x="885" y="132" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700">Stdlib &amp; UI/TUI</text>
+    <text x="885" y="156" fill="#fcd34d" font-family="ui-monospace, monospace" font-size="11">Pure · Zero-JS · Vulkan</text>
+    <text x="885" y="180" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">• text::byte_at</text>
+    <text x="885" y="200" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">• json::array_items</text>
+    <text x="885" y="220" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">• term::term_to_html</text>
+    <text x="885" y="240" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">• ui_empty_state_heading</text>
+    <text x="885" y="260" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">• GPU cmd buffers &amp; DS/ML</text>
+    <text x="885" y="284" fill="#fcd34d" font-family="ui-monospace, monospace" font-size="11">0 C deps (regex + libc)</text>
+    <text x="885" y="304" fill="#64748b" font-family="ui-monospace, monospace" font-size="10.5">661 Parity Cases</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="40" y="358" fill="#64748b" font-family="ui-monospace, monospace" font-size="11">Verified on Linux x86_64 · rustc 1.98.0 · MIT OR Apache-2.0 · https://github.com/cmarin78/helios-lang</text>
+</svg>

@@ -1,5 +1,15 @@
 # Changelog (Public Mirror)
 
+## [4.25.0] - 2027-01-01
+
+### Added
+- **In-process TLS 1.3 HTTP client (`HELIOS-HTTP-01`):** replaced all 4 `Command::new("curl")` subprocess paths in `std::http` (`body_stream`, `live_https`, `download_hop_https`, `request_stream_hop_https`) and temporary PEM handling in `request_mtls` with TCP + `tls_wire::TlsClientStream`, `TlsVerify::VerifyFull`, fail-closed system trust store, DNS/IP SAN verification, truncation detection (`close_notify`), and in-memory Ed25519 PKCS#8 mTLS (**100** HTTP tests, **29** TLS 1.3 loopback tests, zero `curl`).
+- **Stdlib & lexer helpers (`TEXT-01`, `TERM-01`, `UI-07`):** `\uXXXX` Unicode escapes, `std::text::byte_at`, `std::json::array_items`, `std::term::term_to_html`, and `std::ui::ui_empty_state_heading`.
+- **Rootless OCI container runtime:** private `devpts` at `/dev/pts` + `/dev/ptmx -> pts/ptmx` (`ORCH-BUG-03`), and `MAX_EXEC_TIMEOUT_MS` raised to 24 h (`ORCH-FEAT-04`).
+
+### Fixed
+- **`std::container` seccomp allowlist:** added `epoll_wait` (`x86_64`), `epoll_pwait2`, `clone3`, `execveat`, `fork` (`x86_64`), and `vfork` (`x86_64`).
+
 ## [4.24.2] - 2026-12-31
 
 ### Added
