@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/cmarin78/helios-lang/releases/tag/v4.25.0"><img src="https://img.shields.io/badge/release-v4.25.0-0f172a?style=flat-square" alt="v4.25.0"></a>
+  <a href="https://github.com/cmarin78/helios-lang/releases/tag/v4.24.2"><img src="https://img.shields.io/badge/release-v4.24.2-0f172a?style=flat-square" alt="v4.24.2"></a>
   <img src="https://img.shields.io/badge/stdlib-159_modules_%C2%B7_2%2C262_rules-0284c7?style=flat-square" alt="159 modules, 2,262 rules">
   <img src="https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-334155?style=flat-square" alt="MIT / Apache-2.0">
   <img src="https://img.shields.io/badge/C_deps-0-16a34a?style=flat-square" alt="0 C deps">
@@ -22,7 +22,7 @@
   <a href="examples/">Examples</a> ·
   <a href="https://github.com/cmarin78/helios-flight-twin">FlightTwin Showcase</a> ·
   <a href="https://github.com/cmarin78/helios-edge-gate">EdgeGate Showcase</a> ·
-  <a href="https://github.com/cmarin78/helios-lang/releases/tag/v4.25.0">Download v4.25.0</a>
+  <a href="https://github.com/cmarin78/helios-lang/releases/tag/v4.24.2">Download v4.24.2</a>
 </p>
 
 ---
@@ -115,22 +115,22 @@ flowchart LR
 ---
 
 <p align="center">
-  <img src="docs/v425-runtime-architecture.svg" alt="Helios v4.25.0 Sovereign Runtime Architecture" width="100%">
+  <img src="docs/v425-runtime-architecture.svg" alt="Helios v4.24.2 Sovereign Runtime Architecture" width="100%">
 </p>
 
-## Quick Start (`v4.25.0`)
+## Quick Start (`v4.24.2`)
 
 **Linux (`x86_64`):**
 ```bash
-curl -fsSLO https://github.com/cmarin78/helios-lang/releases/download/v4.25.0/helios-v4.25.0-x86_64-unknown-linux-gnu.tar.gz \
-  && mkdir -p "$HOME/.helios" && tar -xzf helios-v4.25.0-x86_64-unknown-linux-gnu.tar.gz --strip-components=1 -C "$HOME/.helios"
+curl -fsSLO https://github.com/cmarin78/helios-lang/releases/download/v4.24.2/helios-v4.24.2-x86_64-unknown-linux-gnu.tar.gz \
+  && mkdir -p "$HOME/.helios" && tar -xzf helios-v4.24.2-x86_64-unknown-linux-gnu.tar.gz --strip-components=1 -C "$HOME/.helios"
 export PATH="$HOME/.helios/bin:$PATH"
 helios --version
 ```
 
-Verify checksums with the `.sha256` file from the [v4.25.0 Release](https://github.com/cmarin78/helios-lang/releases/tag/v4.25.0).
+Verify checksums with the `.sha256` file from the [v4.24.2 Release](https://github.com/cmarin78/helios-lang/releases/tag/v4.24.2).
 
-> **macOS (`ARM64`), Windows (`x64`), and VS Code `.vsix`:** the latest prebuilt installers are currently on the [v4.14.1 Release](https://github.com/cmarin78/helios-lang/releases/tag/v4.14.1) until rebuilt for `v4.25.0`:
+> **macOS (`ARM64`), Windows (`x64`), and VS Code `.vsix`:** the latest prebuilt installers are currently on the [v4.14.1 Release](https://github.com/cmarin78/helios-lang/releases/tag/v4.14.1) until rebuilt for `v4.24.2`:
 
 **macOS (`Apple Silicon / ARM64`, `v4.14.1`):**
 - Download and run [`helios-v4.14.1-aarch64-apple-darwin.pkg`](https://github.com/cmarin78/helios-lang/releases/download/v4.14.1/helios-v4.14.1-aarch64-apple-darwin.pkg) (installs to `/usr/local/helios` and registers `/etc/paths.d/helios`), or extract `helios-v4.14.1-aarch64-apple-darwin.tar.gz`.
